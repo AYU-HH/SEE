@@ -308,7 +308,7 @@ export function SettingsScreen({
               type="button"
               onClick={onLockNow}
               data-testid="lock_now_btn"
-              className="apple-press px-3 py-1 rounded-lg bg-blue-500/15 text-[var(--accent-primary)] text-xs font-bold"
+              className="apple-press px-3 py-1 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-xs font-bold"
             >
               Lock Now
             </button>

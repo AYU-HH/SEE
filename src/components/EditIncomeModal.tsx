@@ -48,7 +48,7 @@ export function EditIncomeModal({
         </p>
 
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             Income ({currencySymbol})
           </label>
           <input
@@ -60,23 +60,23 @@ export function EditIncomeModal({
               setError('');
             }}
             data-testid="edit_income_input"
-            className="w-full px-3 py-2.5 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            className="w-full px-3 py-3 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
           />
           {error && <p className="mt-1 text-xs text-apple-red font-medium">{error}</p>}
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-1">
+        <div className="flex items-center justify-end gap-2 pt-2">
           <button
             type="button"
             onClick={onClose}
-            className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
           >
             Cancel
           </button>
           <button
             type="submit"
             data-testid="save_income_btn"
-            className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
           >
             Save Income
           </button>

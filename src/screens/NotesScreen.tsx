@@ -32,7 +32,7 @@ export function NotesScreen({
         {/* Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <LiquidGlassBadge tintHex="#2997FF" className="w-7 h-7 rounded-full">
+            <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
               <CheckSquare className="w-3.5 h-3.5" />
             </LiquidGlassBadge>
             <h2 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -40,7 +40,7 @@ export function NotesScreen({
             </h2>
           </div>
 
-          <LiquidGlassBadge tintHex="#2997FF" className="px-2.5 py-1 text-[11px] font-bold">
+          <LiquidGlassBadge tintHex="#590907" className="px-2.5 py-1 text-[11px] font-bold">
             {completedCount}/{todos.length} DONE
           </LiquidGlassBadge>
         </div>

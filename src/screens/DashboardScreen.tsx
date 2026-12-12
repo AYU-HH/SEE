@@ -84,7 +84,7 @@ export function DashboardScreen(props: DashboardScreenProps) {
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <LiquidGlassBadge tintHex="#2997FF" className="w-8 h-8 rounded-full shrink-0">
+              <LiquidGlassBadge tintHex="#590907" className="w-8 h-8 rounded-full shrink-0">
                 <PieChart className="w-4 h-4" />
               </LiquidGlassBadge>
               <div className="min-w-0">

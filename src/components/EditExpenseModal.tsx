@@ -74,7 +74,7 @@ export function EditExpenseModal({
     <ModalDialog open={expense !== null} title="Edit Expense" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             Description
           </label>
           <input
@@ -85,13 +85,13 @@ export function EditExpenseModal({
               setError('');
             }}
             data-testid="edit_expense_desc_input"
-            className="w-full px-3 py-2 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            className="w-full px-3 py-3 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div>
-            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
               Amount ({currencySymbol})
             </label>
             <input
@@ -103,18 +103,18 @@ export function EditExpenseModal({
                 setError('');
               }}
               data-testid="edit_expense_amount_input"
-              className="w-full px-3 py-2 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+              className="w-full px-3 py-3 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-2.5 py-2 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+              className="w-full px-2.5 py-3 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
             >
               {EXPENSE_CATEGORIES.map((cat) => (
                 <option key={cat.id} value={cat.displayName}>
@@ -126,7 +126,7 @@ export function EditExpenseModal({
         </div>
 
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             Note / Memo
           </label>
           <input
@@ -134,12 +134,12 @@ export function EditExpenseModal({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Optional note..."
-            className="w-full px-3 py-2 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            className="w-full px-3 py-3 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
           />
         </div>
 
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             Transaction Date & Time
           </label>
           <input
@@ -150,7 +150,7 @@ export function EditExpenseModal({
               if (parsed !== null) setTransactionTime(parsed);
             }}
             data-testid="edit_expense_datetime_input"
-            className="w-full px-3 py-2 rounded-xl text-xs bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            className="w-full px-3 py-3 rounded-xl text-xs bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
           />
         </div>
 
@@ -173,14 +173,14 @@ export function EditExpenseModal({
           <button
             type="button"
             onClick={onClose}
-            className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
           >
             Cancel
           </button>
           <button
             type="submit"
             data-testid="save_edit_expense_btn"
-            className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
           >
             Save Changes
           </button>

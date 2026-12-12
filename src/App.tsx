@@ -72,7 +72,7 @@ export function App() {
               onClick={handleExportCsv}
               aria-label="Export CSV"
               data-testid="export_csv_top_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-blue-500/10 text-[var(--text-primary)]"
+              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               <Download className="w-4 h-4" />
             </button>
@@ -81,7 +81,7 @@ export function App() {
               onClick={budget.cycleTheme}
               aria-label="Toggle theme"
               data-testid="theme_toggle_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-blue-500/10 text-[var(--text-primary)]"
+              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -197,7 +197,7 @@ export function App() {
                   data-testid={`tab_${id}`}
                   className={`apple-press flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all ${
                     active
-                      ? 'bg-blue-500/15 text-[var(--accent-primary)]'
+                      ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >

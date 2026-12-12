@@ -65,7 +65,7 @@ export function AddExpenseCard({
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <LiquidGlassBadge tintHex="#2997FF" className="w-7 h-7 rounded-full">
+            <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
               <Plus className="w-4 h-4" />
             </LiquidGlassBadge>
             <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -76,7 +76,7 @@ export function AddExpenseCard({
           <button
             type="button"
             onClick={() => setShowNoteField((v) => !v)}
-            className="apple-press px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--accent-primary)] bg-blue-500/10"
+            className="apple-press px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-primary)]/10"
           >
             {showNoteField ? 'Hide note' : '+ Add note'}
           </button>
@@ -84,7 +84,7 @@ export function AddExpenseCard({
 
         {/* Description Input */}
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             DESCRIPTION
           </label>
           <input
@@ -93,7 +93,7 @@ export function AddExpenseCard({
             onChange={(e) => onDescriptionChange(e.target.value)}
             placeholder="e.g. Coffee, Auto ride, Groceries..."
             data-testid="expense_description_input"
-            className="w-full px-3 py-2.5 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            className="w-full px-3 py-3 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
           />
         </div>
 
@@ -103,7 +103,7 @@ export function AddExpenseCard({
             type="button"
             onClick={() => onApplyPredictedAmount(predictedAmountCents)}
             data-testid="predictive_amount_chip"
-            className="apple-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-500/15 text-[var(--accent-primary)] text-[11px] font-bold"
+            className="apple-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-[11px] font-bold"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>
@@ -114,7 +114,7 @@ export function AddExpenseCard({
 
         {/* Amount Input + Calculator Button */}
         <div>
-          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+          <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
             AMOUNT ({currencySymbol})
           </label>
           <div className="relative flex items-center">
@@ -125,14 +125,14 @@ export function AddExpenseCard({
               onChange={(e) => onAmountChange(e.target.value)}
               placeholder="0.00"
               data-testid="expense_amount_input"
-              className="w-full pl-3 pr-11 py-2.5 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+              className="w-full pl-3 pr-11 py-3 rounded-xl text-sm font-semibold bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
             />
             <button
               type="button"
               onClick={onOpenCalculator}
               aria-label="Open calculator"
               data-testid="open_calculator_btn"
-              className="apple-press absolute right-1.5 p-2 rounded-lg text-[var(--accent-primary)] hover:bg-blue-500/10"
+              className="apple-press absolute right-1.5 p-2 rounded-lg text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/10"
             >
               <Calculator className="w-4 h-4" />
             </button>
@@ -142,7 +142,7 @@ export function AddExpenseCard({
         {/* Optional Note Input */}
         {showNoteField && (
           <div>
-            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1">
+            <label className="block text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase mb-1.5">
               NOTE / MEMO (Optional)
             </label>
             <input
@@ -151,7 +151,7 @@ export function AddExpenseCard({
               onChange={(e) => onNoteChange(e.target.value)}
               placeholder="e.g. Receipt #1234"
               data-testid="expense_note_input"
-              className="w-full px-3 py-2.5 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+              className="w-full px-3 py-3 rounded-xl text-sm bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
             />
           </div>
         )}
@@ -160,7 +160,7 @@ export function AddExpenseCard({
         <div
           className={`rounded-xl border px-3 py-2 transition-colors ${
             transactionTime !== null
-              ? 'bg-blue-500/10 border-blue-500/40'
+              ? 'bg-[var(--accent-primary)]/10 border-[var(--accent-primary)]/40'
               : 'bg-[var(--bg-surface-muted)] border-[var(--border-glass)]'
           }`}
         >
@@ -219,7 +219,7 @@ export function AddExpenseCard({
         {/* Category Picker + Add Button */}
         <div className="flex items-stretch gap-2.5">
           <div className="relative flex-1 min-w-0">
-            <div className="flex items-center justify-between h-[52px] px-3 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-glass)]">
+            <div className="flex items-center justify-between h-12 px-3 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-glass)]">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="text-lg leading-none">{catMeta.icon}</span>
                 <div className="min-w-0">
@@ -251,7 +251,7 @@ export function AddExpenseCard({
           <button
             type="submit"
             data-testid="add_expense_submit_btn"
-            className="apple-press h-[52px] px-5 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-md shadow-blue-500/20 shrink-0"
+            className="apple-press h-12 px-5 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-md shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add</span>

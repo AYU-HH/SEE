@@ -41,7 +41,7 @@ export function LiquidGlassCard({
     <div
       style={style}
       data-testid={testId}
-      className={`liquid-glass rounded-[20px] transition-colors ${className}`}
+      className={`liquid-glass rounded-[20px] transition-colors bg-[var(--bg-glass)] ${className}`}
     >
       {children}
     </div>
@@ -56,7 +56,7 @@ interface LiquidGlassBadgeProps {
 
 export function LiquidGlassBadge({
   children,
-  tintHex = '#2997FF',
+  tintHex = '#590907',
   className = '',
 }: LiquidGlassBadgeProps) {
   return (
@@ -101,7 +101,7 @@ export function ModalDialog({ open, title, onClose, children }: ModalDialogProps
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="apple-press p-2 rounded-full hover:bg-slate-500/15 text-[var(--text-secondary)]"
+            className="apple-press p-2 rounded-full hover:bg-[var(--accent-primary)]/15 text-[var(--text-secondary)]"
           >
             <X className="w-4 h-4" />
           </button>

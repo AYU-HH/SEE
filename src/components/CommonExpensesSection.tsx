@@ -36,7 +36,7 @@ export function CommonExpensesSection({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <LiquidGlassBadge tintHex="#F97316" className="w-7 h-7 rounded-full">
+          <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
             <Zap className="w-3.5 h-3.5" />
           </LiquidGlassBadge>
           <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -139,7 +139,7 @@ export function CommonExpensesSection({
           type="button"
           onClick={onAddCustomClick}
           data-testid="add_custom_preset_btn"
-          className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-blue-500/40 bg-blue-500/12 text-[var(--accent-primary)] text-xs font-semibold"
+          className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/12 text-[var(--accent-primary)] text-xs font-semibold"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Custom Preset</span>

@@ -40,7 +40,7 @@ export function LockScreenOverlay({ onUnlock }: LockScreenOverlayProps) {
       data-testid="lock_screen_overlay"
       className="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[var(--bg-frame)] text-[var(--text-primary)]"
     >
-      <div className="w-16 h-16 rounded-full bg-blue-500/15 flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-full bg-[var(--accent-primary)]/15 flex items-center justify-center mb-4">
         <Lock className="w-8 h-8 text-[var(--accent-primary)]" />
       </div>
 

@@ -1,22 +1,115 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Budget Calculator Web App
 
-# Run and deploy your AI Studio app
+A mobile-first personal finance companion built with React, TypeScript, and Tailwind CSS. Track expenses, visualize spending patterns, and manage budgets with a sleek, Liquid Glass UI.
 
-This contains everything you need to run your app locally.
+![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-3178C6?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-6.0.3-646CFF?logo=vite)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4.16-06B6D4?logo=tailwindcss)
+![Capacitor](https://img.shields.io/badge/Capacitor-6-blue?logo=capacitor)
 
-View your app in AI Studio: https://ai.studio/apps/ad1d2caf-1809-4139-9455-b284b5b93fa7
+## Key Features
 
-## Run Locally
+### 📊 Dashboard
+- Monthly budget overview with income, expenses, and remaining balance
+- Interactive category spending pie charts
+- Quick expense entry with auto-category suggestions
+- Common expense presets for faster logging
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+### 📈 Insights
+- Category spending breakdown with Recharts visualizations
+- 6-month spending history with trend analysis
+- Weekly velocity dashboard (this week vs. last week)
+- Category budget limit progress tracking
 
+### 🧮 Calculator
+- Safe recursive-descent expression evaluator
+- Support for +, -, *, /, %, parentheses, and Ans (previous result)
+- Results can be used directly in expense entries
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+### 📝 Notes
+- Simple todo list for shopping and financial tasks
+- Progress tracking (X/Y completed)
+- Mark completed items and delete as needed
+
+### ⚙️ Settings
+- Theme modes: Apple Light, Apple Dark, Midnight OLED
+- Currency selector with multiple options
+- Category monthly caps with visual progress bars
+- 4-digit PIN lock for app privacy
+- Full JSON backup/restore
+- CSV export for expense data
+
+## Screenshots
+
+<img src="docs/screenshots/dashboard.png" alt="Dashboard screenshot" width="280" />
+<img src="docs/screenshots/insights.png" alt="Insights screenshot" width="280" />
+<img src="docs/screenshots/calculator.png" alt="Calculator screenshot" width="280" />
+
+<img src="docs/screenshots/notes.png" alt="Notes screenshot" width="280" />
+<img src="docs/screenshots/settings.png" alt="Settings screenshot" width="280" />
+
+Place screenshots in `docs/screenshots/` directory.
+
+## Tech Stack & Structure
+
+```
+├── index.html              # Mobile viewport shell
+├── vite.config.ts          # Vite config with base: './'
+├── tailwind.config.js      # Tailwind with dark mode
+└── src/
+    ├── main.tsx            # React entry point
+    ├── App.tsx             # Main layout + navigation
+    ├── index.css           # Theme & Liquid Glass utilities
+    ├── types/
+    │   └── budget.ts       # TypeScript interfaces
+    ├── data/
+    │   └── defaultData.ts    # Initial sample data
+    ├── utils/
+    │   ├── currency.ts      # Minor-unit formatting
+    │   ├── mathEvaluator.ts # Safe expression parser
+    │   ├── budgetHealth.ts  # Budget pacing calculations
+    │   ├── csvExporter.ts   # CSV generation
+    │   ├── dateFormatter.ts # Date utilities
+    │   └── storage.ts       # localStorage wrapper
+    ├── hooks/
+    │   └── useBudgetStore.ts # React state management
+    ├── components/         # Reusable UI components
+    └── screens/           # 5 tab screens (Dashboard, Insights, Calculator, Notes, Settings)
+```
+
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
+
+The app runs at <http://localhost:5173> with hot reload enabled.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+Outputs optimized bundle to `dist/` directory. Preview locally:
+
+```bash
+npm run preview
+```
+
+## Android APK Packaging
+
+```bash
+npm run build
+npx cap add android
+npx cap sync
+npx cap open android
+```
+
+Build the APK from Android Studio: **Build → Build APK** then run or share.
+
+## License
+
+Built with ❤️ for personal finance productivity.

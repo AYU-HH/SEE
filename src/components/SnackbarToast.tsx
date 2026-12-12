@@ -1,0 +1,59 @@
+import { useEffect } from 'react';
+import { RotateCcw, X } from 'lucide-react';
+import type { SnackbarState } from '../hooks/useBudgetStore';
+
+interface SnackbarToastProps {
+  snackbar: SnackbarState | null;
+  onUndo: () => void;
+  onDismiss: () => void;
+}
+
+export function SnackbarToast({ snackbar, onUndo, onDismiss }: SnackbarToastProps) {
+  useEffect(() => {
+    if (!snackbar) return;
+    const timer = window.setTimeout(() => {
+      onDismiss();
+    }, 3600);
+    return () => window.clearTimeout(timer);
+  }, [snackbar, onDismiss]);
+
+  if (!snackbar) return null;
+
+  return (
+    <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[398px] pointer-events-none">
+      <div
+        role="status"
+        className="pointer-events-auto liquid-glass-strong rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 shadow-xl animate-tab-in"
+      >
+        <p className="text-xs font-medium text-[var(--text-primary)] truncate">
+          {snackbar.message}
+        </p>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          {snackbar.canUndo && (
+            <button
+              type="button"
+              onClick={() => {
+                onUndo();
+                onDismiss();
+              }}
+              data-testid="snackbar_undo_btn"
+              className="apple-press inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent-primary)] text-white text-xs font-bold"
+            >
+              <RotateCcw className="w-3 h-3" />
+              Undo
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label="Dismiss notification"
+            className="p-1 rounded-full text-[var(--text-secondary)] hover:bg-slate-500/15"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

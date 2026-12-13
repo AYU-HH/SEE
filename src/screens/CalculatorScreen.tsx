@@ -1,5 +1,5 @@
-import { Calculator, Delete, Sparkles } from 'lucide-react';
-import { LiquidGlassBadge, LiquidGlassCard } from '../components/LiquidGlass';
+import { Calculator, Delete, Sparkles, Info } from 'lucide-react';
+import { LiquidGlassBadge, LiquidGlassCard, Tooltip } from '../components/LiquidGlass';
 
 interface CalculatorScreenProps {
   expression: string;
@@ -98,17 +98,22 @@ export function CalculatorScreen({
           {KEY_ROWS.map((row, rowIdx) => (
             <div key={rowIdx} className="grid grid-cols-4 gap-2">
               {row.map((btn) => (
-                <button
+                <Tooltip
                   key={btn.label}
-                  type="button"
-                  onClick={() => onKeyClick(btn.value)}
-                  data-testid={`calc_key_${btn.value}`}
-                  className={`apple-press h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
-                    btn.variant
-                  )}`}
+                  content={btn.label === 'Ans' ? 'Inserts the result of the last calculation. Tap again to use it in a new expression.' : ''}
+                  position="top"
                 >
-                  {btn.label}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onKeyClick(btn.value)}
+                    data-testid={`calc_key_${btn.value}`}
+                    className={`apple-press h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
+                      btn.variant
+                    )}`}
+                  >
+                    {btn.label}
+                  </button>
+                </Tooltip>
               ))}
             </div>
           ))}

@@ -1,0 +1,23 @@
+{
+  "project": "budget-calculator",
+  "baselineDate": "2026-12-13",
+  "currentScore": 31,
+  "maxScore": 40,
+  "percentage": 77.5,
+  "previousSnapshots": [],
+  "changesSinceBaseline": [
+    {
+      "date": "2026-12-13",
+      "change": "Text visibility issue resolved (--text-primary changed from #A5A79B to #1A1A1A)",
+      "impact": "Positive: Light theme now readable",
+      "heuristicAffected": "helpDocumentation"
+    }
+  ],
+  "trending": "Stable",
+  "riskAreas": [
+    "Accessibility (P1 issues unresolved)",
+    "Cognitive load (4/8 checks failing)",
+    "Destructive action confirmation (P0)"
+  ],
+  "recommendedNextReview": "2026-12-27"
+}

@@ -4,6 +4,7 @@ import {
   Coins,
   Download,
   FileSpreadsheet,
+  Info,
   Lock,
   LockOpen,
   Moon,
@@ -14,7 +15,7 @@ import {
   Sun,
   Upload,
 } from 'lucide-react';
-import { LiquidGlassCard, ModalDialog } from '../components/LiquidGlass';
+import { LiquidGlassCard, ModalDialog, Tooltip } from '../components/LiquidGlass';
 import {
   type AppSettings,
   CURRENCY_OPTIONS,
@@ -198,6 +199,9 @@ export function SettingsScreen({
           <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             BUDGET BEHAVIOR
           </h3>
+          <Tooltip content="When enabled, any unspent budget surplus from the previous month is automatically carried forward into the next month's available balance.">
+            <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+          </Tooltip>
         </div>
 
         <div className="flex items-center justify-between gap-3">
@@ -230,9 +234,14 @@ export function SettingsScreen({
 
       {/* 4. Category Monthly Caps */}
       <LiquidGlassCard testId="category_limits_card" className="p-4 space-y-2.5">
-        <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
-          CATEGORY MONTHLY CAPS
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
+            CATEGORY MONTHLY CAPS
+          </h3>
+          <Tooltip content="Set maximum monthly spending limits per category. When a category exceeds its cap, it will be highlighted in the expenses list and dashboard.">
+            <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+          </Tooltip>
+        </div>
 
         <div className="divide-y divide-[var(--border-glass)]">
           {EXPENSE_CATEGORIES.map((cat) => {
@@ -271,6 +280,9 @@ export function SettingsScreen({
             <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
               APP PIN LOCK (4-DIGIT)
             </span>
+            <Tooltip content="Enable a 4-digit PIN to lock the app on startup. This protects your financial data if someone else accesses your device.">
+              <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+            </Tooltip>
           </div>
 
           <button

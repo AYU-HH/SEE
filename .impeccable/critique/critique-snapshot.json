@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-12-13T00:00:00Z",
+  "project": "budget-calculator",
+  "version": "1.0.0",
+  "designSpecificity": {
+    "rating": "Strong Product-Unique Language",
+    "score": 9,
+    "notes": "Liquid Glass aesthetic executed with genuine specificity; minor issue with CategoryPieChart toggle complexity"
+  },
+  "heuristics": {
+    "total": 31,
+    "max": 40,
+    "breakdown": {
+      "systemStatus": 4,
+      "realWorldMatch": 4,
+      "userControlFreedom": 3,
+      "consistencyStandards": 4,
+      "errorPrevention": 3,
+      "recognitionOverRecall": 4,
+      "flexibilityEfficiency": 2,
+      "aestheticMinimalism": 4,
+      "errorRecovery": 3,
+      "helpDocumentation": 2
+    }
+  },
+  "cognitiveLoad": {
+    "passed": 4,
+    "failed": 4,
+    "total": 8,
+    "failures": [
+      "Chunking: AddExpenseCard has 8 simultaneous controls",
+      "OneThingAtTime: Presets + filters + add button compete",
+      "MinimalChoices: 8 categories + search + sort + filter",
+      "WorkingMemory: No persistent input labels"
+    ],
+    "decisionPointsOver4": [
+      "CommonExpensesSection: 5+ preset chips",
+      "ExpensesListSection: 9 category filter pills",
+      "CategoryPieChart: 5+ legend chips"
+    ]
+  },
+  "emotionalJourney": {
+    "valleys": [
+      "Lock screen PIN errors offer no path forward",
+      "Deficit state uses only red color",
+      "Empty states lack warmth"
+    ],
+    "peaks": [
+      "Calculator ends on '=' key",
+      "Expense delete ends on undo prompt"
+    ],
+    "missingReassurance": [
+      "No confirmation before deletion",
+      "PIN lock gives no success feedback"
+    ]
+  },
+  "personaFindings": {
+    "alex": "Rollover/category limit screens require too many taps",
+    "jordan": "Rollover, limits, Ans key have no explanation",
+    "casey": "Too many filter pills visible simultaneously",
+    "sam": "Color-only PIN errors; no keyboard nav; low contrast secondary text"
+  },
+  "detectorEvidence": {
+    "bundleSizeKB": 674,
+    "bundleSizeGzippedKB": 187,
+    "typescriptErrors": 0,
+    "accessibilityIssues": "Missing ARIA labels, color contrast in MIDNIGHT theme",
+    "performanceConcerns": "backdrop-filter may cause jank on low-end devices"
+  },
+  "criticalIssues": [
+    "Expense deletion has no confirmation",
+    "Lock screen PIN has no error recovery",
+    "No tooltips for financial concepts",
+    "CategoryPieChart toggle adds mental model burden"
+  ],
+  "priorityMatrix": [
+    { "priority": "P0", "issue": "Expense Deletion Lacks Confirmation", "impact": "High risk", "fix": "Add confirmation dialog before delete" },
+    { "priority": "P1", "issue": "Lock Screen Accessibility Gap", "impact": "Medium", "fix": "Add aria-live, ESC to close, success feedback" },
+    { "priority": "P1", "issue": "Missing Help for Financial Concepts", "impact": "Medium", "fix": "Info icons with tooltips" },
+    { "priority": "P2", "issue": "Multiple Choice Clusters", "impact": "Medium", "fix": "Collapse CommonExpensesSection or progressive disclosure" },
+    { "priority": "P3", "issue": "No Keyboard Navigation for Calculator", "impact": "Low", "fix": "Add tabIndex, onKeyDown handlers" }
+  ],
+  "strengths": [
+    "Liquid Glass System with thoughtful blur/saturate values",
+    "Financial Data Hierarchy with KPI cards",
+    "Error Handling Flow with snackbar undo",
+    "Three-theme system (Apple Light, Apple Dark, Midnight OLED)",
+    "Calculator Ans key remembers previous result"
+  ],
+  "trends": {
+    "textVisibilityFixed": true,
+    "typecheckPassing": true,
+    "previousIssuesResolved": ["Text visibility on light theme"]
+  }
+}

@@ -100,6 +100,76 @@ body {
   }
 }
 
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .animate-tab-in {
   animation: tabFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visual Polish: Enhanced glass separation for Liquid Glass cards */
+.liquid-glass-enhanced {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    var(--shadow-glass),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Dark theme enhanced separation */
+[data-theme='DARK'] .liquid-glass-enhanced,
+[data-theme='MIDNIGHT'] .liquid-glass-enhanced {
+  box-shadow:
+    var(--shadow-glass),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Input boundary clarity */
+.glass-input {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-glass);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.glass-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(89, 9, 7, 0.15);
+  outline: none;
+  background-color: var(--bg-glass);
+}
+
+/* Modal/Dialog enhanced separation */
+.glass-modal {
+  background-color: var(--bg-glass-strong);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    var(--shadow-glass);
+}
+
+/* Better visual separation for cards on warm cream canvas */
+[data-theme='LIGHT'] .liquid-glass {
+  box-shadow:
+    var(--shadow-glass),
+    0 0 0 1px rgba(165, 167, 155, 0.15) inset;
+}
+
+[data-theme='LIGHT'] .liquid-glass-strong {
+  box-shadow:
+    var(--shadow-glass),
+    0 0 0 1px rgba(165, 167, 155, 0.2) inset;
 }

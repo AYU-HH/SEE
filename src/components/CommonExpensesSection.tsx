@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus, Zap } from 'lucide-react';
+import { Plus, Zap, ChevronDown, ChevronUp, MoreHorizontal } from 'lucide-react';
 import { type CommonPreset, getCategoryMeta } from '../types/budget';
 import { formatCents } from '../utils/currency';
 import { LiquidGlassBadge, LiquidGlassCard } from './LiquidGlass';
@@ -11,6 +11,11 @@ interface CommonExpensesSectionProps {
   onAddCustomClick: () => void;
 }
 
+// Number of presets to show initially before "Show more"
+const INITIAL_PRESET_COUNT = 4;
+// Number of category pills to show initially
+const INITIAL_CATEGORY_PILLS = 3;
+
 export function CommonExpensesSection({
   presets,
   currencySymbol,
@@ -18,6 +23,8 @@ export function CommonExpensesSection({
   onAddCustomClick,
 }: CommonExpensesSectionProps) {
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string | null>(null);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [showAllPresets, setShowAllPresets] = useState(false);
 
   const distinctCategories = useMemo(
     () => Array.from(new Set(presets.map((p) => p.category))),
@@ -30,6 +37,22 @@ export function CommonExpensesSection({
       (p) => p.category.toLowerCase() === selectedCategoryFilter.toLowerCase()
     );
   }, [presets, selectedCategoryFilter]);
+
+  // Categories to display (progressive disclosure)
+  const displayCategories = useMemo(() => {
+    if (showAllCategories || distinctCategories.length <= INITIAL_CATEGORY_PILLS) {
+      return distinctCategories;
+    }
+    return distinctCategories.slice(0, INITIAL_CATEGORY_PILLS);
+  }, [distinctCategories, showAllCategories]);
+
+  // Presets to display (progressive disclosure)
+  const displayPresets = useMemo(() => {
+    if (showAllPresets || filteredPresets.length <= INITIAL_PRESET_COUNT) {
+      return filteredPresets;
+    }
+    return filteredPresets.slice(0, INITIAL_PRESET_COUNT);
+  }, [filteredPresets, showAllPresets]);
 
   return (
     <LiquidGlassCard testId="common_expenses_section" className="p-4 space-y-3">
@@ -48,60 +71,83 @@ export function CommonExpensesSection({
         </span>
       </div>
 
-      {/* Category Filter Pills */}
+      {/* Category Filter Pills - Progressive Disclosure */}
       {distinctCategories.length > 1 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button
-            type="button"
-            onClick={() => setSelectedCategoryFilter(null)}
-            className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
-              selectedCategoryFilter === null
-                ? 'bg-[var(--accent-primary)] text-white border-transparent'
-                : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
-            }`}
-          >
-            All ({presets.length})
-          </button>
-          {distinctCategories.map((catName) => {
-            const meta = getCategoryMeta(catName);
-            const count = presets.filter(
-              (p) => p.category.toLowerCase() === catName.toLowerCase()
-            ).length;
-            const isSelected =
-              selectedCategoryFilter?.toLowerCase() === catName.toLowerCase();
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button
+              type="button"
+              onClick={() => setSelectedCategoryFilter(null)}
+              className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                selectedCategoryFilter === null
+                  ? 'bg-[var(--accent-primary)] text-white border-transparent'
+                  : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+              }`}
+            >
+              All ({presets.length})
+            </button>
+            {displayCategories.map((catName) => {
+              const meta = getCategoryMeta(catName);
+              const count = presets.filter(
+                (p) => p.category.toLowerCase() === catName.toLowerCase()
+              ).length;
+              const isSelected =
+                selectedCategoryFilter?.toLowerCase() === catName.toLowerCase();
 
-            return (
+              return (
+                <button
+                  key={catName}
+                  type="button"
+                  onClick={() =>
+                    setSelectedCategoryFilter(isSelected ? null : catName)
+                  }
+                  style={
+                    isSelected
+                      ? {
+                          backgroundColor: `${meta.color}28`,
+                          borderColor: meta.color,
+                          color: meta.color,
+                        }
+                      : undefined
+                  }
+                  className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                    !isSelected
+                      ? 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+                      : ''
+                  }`}
+                >
+                  {meta.icon} {meta.displayName} ({count})
+                </button>
+              );
+            })}
+            {distinctCategories.length > INITIAL_CATEGORY_PILLS && (
               <button
-                key={catName}
                 type="button"
-                onClick={() =>
-                  setSelectedCategoryFilter(isSelected ? null : catName)
-                }
-                style={
-                  isSelected
-                    ? {
-                        backgroundColor: `${meta.color}28`,
-                        borderColor: meta.color,
-                        color: meta.color,
-                      }
-                    : undefined
-                }
-                className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
-                  !isSelected
-                    ? 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
-                    : ''
-                }`}
+                onClick={() => setShowAllCategories(!showAllCategories)}
+                className="apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-secondary)]/70 border border-[var(--border-glass)] bg-[var(--bg-surface-muted)]/50"
+                aria-expanded={showAllCategories}
+                aria-controls="category-pills-list"
               >
-                {meta.icon} {meta.displayName} ({count})
+                {showAllCategories ? (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5 mr-1" />
+                    Show Less
+                  </>
+                ) : (
+                  <>
+                    <MoreHorizontal className="w-3.5 h-3.5 mr-1" />
+                    {distinctCategories.length - INITIAL_CATEGORY_PILLS} More
+                  </>
+                )}
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
       )}
 
-      {/* Preset Chips */}
-      <div className="flex flex-wrap gap-2">
-        {filteredPresets.map((preset) => {
+      {/* Preset Chips - Progressive Disclosure */}
+      <div className="flex flex-wrap gap-2" id="preset-chips-list">
+        {displayPresets.map((preset) => {
           const meta = getCategoryMeta(preset.category);
           return (
             <button
@@ -134,6 +180,17 @@ export function CommonExpensesSection({
             </button>
           );
         })}
+
+        {filteredPresets.length > INITIAL_PRESET_COUNT && !showAllPresets && (
+          <button
+            type="button"
+            onClick={() => setShowAllPresets(true)}
+            className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] text-xs font-semibold"
+          >
+            <ChevronDown className="w-3.5 h-3.5" />
+            <span>Show {filteredPresets.length - INITIAL_PRESET_COUNT} More</span>
+          </button>
+        )}
 
         <button
           type="button"

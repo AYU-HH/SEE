@@ -188,7 +188,7 @@ export const BANK_CSV_COLUMN_MAPS: Record<string, CsvColumnMap> = {
 ### 2.2 CSV Parsing Utility (new file: `src/utils/csvImporter.ts`)
 
 ```typescript
-import { parse } from 'csv-parse/browser/esm/sync'; // Or papa-parse
+import { parse } from 'papaparse'; // Using papaparse (async)
 import type { BankStatementRow, ImportedTransaction, CsvImportResult, CsvColumnMap, BANK_CSV_COLUMN_MAPS } from '../types/budget';
 import { suggestCategoryFromDescription, EXPENSE_CATEGORIES, ExpenseCategoryId } from '../types/budget';
 import { parseToCents } from './currency';
@@ -481,11 +481,63 @@ Allow user to drag/drop or select dropdown per required field.
 
 ---
 
-## 4. Open Questions
+## 4. Resolved Design Decisions
 
-1. **CSV Library**: Use `csv-parse` (smaller, sync) or `papaparse` (more features, async)? Current bundle size budget?
-2. **Duplicate Handling**: Auto-skip duplicates, or show in preview for user to decide?
-3. **Credit Transactions**: Import as income (new `Income` type) or skip entirely?
-4. **Multi-month Import**: CSV may span months — create budget records for missing months?
-5. **Capacitor Filesystem**: For Android, need `Capacitor.convertFileSrc` or `Filesystem.readFile` — handle in importer?
-6. **Toast/Error UX**: Reuse existing `showToast` or new import-specific notifications?
+| # | Decision | Choice | Rationale |
+|---|----------|--------|-----------|
+| 1 | **CSV Library** | **papaparse** (async, feature-rich) | Better error handling, web worker support, no polyfills; bundle size acceptable |
+| 2 | **Duplicate Handling** | **Auto-skip with toast summary** | Silent dedup; show count in success toast; no preview clutter |
+| 3 | **Credit Transactions** | **Add to monthlyIncomeCents for that month** | Credits become budget surplus/bonus for the month they occur in |
+| 4 | **Multi-month Import** | **Auto-create budgets for all months in CSV** | Seamless import across months; no manual month selection needed |
+| 5 | **Capacitor Filesystem** | **Platform-specific**: FileReader (web) + Capacitor Filesystem (Android) | Native performance on Android; standard web API in browser |
+| 6 | **Toast/Error UX** | **Reuse existing showToast (snackbar)** | Consistent UX; no new notification system needed |
+
+---
+
+## 5. Updated Implementation Blueprint (Post-Decisions)
+
+### 5.1 Credit Transaction Handling (Updated)
+
+In `processCsvImport`, credits (positive amounts) are not skipped — they are aggregated per month and added to that month's `monthlyIncomeCents`:
+
+```typescript
+// In processCsvImport return type
+summary: {
+  // ... existing
+  creditsApplied: number;        // Total credit amount applied as bonus
+  monthsWithCredits: string[];   // List of monthKeys that received credit bonus
+}
+```
+
+**Store action**: `confirmImport` will:
+1. Batch-insert debits as expenses via `addExpense`
+2. For each month with credits: call `updateMonthlyIncome(monthKey, currentIncome + creditsTotal)`
+3. Single toast: `Imported X expenses, applied ₹Y credits across Z months`
+
+### 5.2 Multi-Month Budget Creation (Updated)
+
+`ensureMonthInitialized` already handles rollover. On import:
+- Parse all rows → group by `monthYear`
+- For each month: `ensureMonthInitialized(monthYear)` (creates budget with rollover)
+- Then apply credits to that month's `monthlyIncomeCents`
+
+### 5.3 Platform-Specific File Reading (New Utility)
+
+```typescript
+// src/utils/fileReader.ts
+export async function readFileAsText(file: File | string): Promise<string> {
+  // Web: File is a Blob/File object
+  if (typeof File !== 'undefined' && file instanceof File) {
+    return file.text();
+  }
+  // Capacitor Android: file is a path string
+  if (typeof file === 'string') {
+    const { Filesystem } = await import('@capacitor/filesystem');
+    const result = await Filesystem.readFile({ path: file, encoding: 'utf-8' });
+    return typeof result.data === 'string' ? result.data : new TextDecoder().decode(result.data);
+  }
+  throw new Error('Unsupported file input');
+}
+```
+
+**Usage in SettingsScreen**: File picker returns `File` (web) or path string (Android via Capacitor `pickFile`/`pickFiles`).

@@ -1,14 +1,20 @@
 import {
   ArrowUpDown,
   Calendar,
+  ChevronDown,
+  ChevronUp,
   Clock,
+  MoreHorizontal,
   Pencil,
   ReceiptText,
   Repeat,
   Search,
   Trash2,
   X,
+  AlertCircle,
+  Check,
 } from 'lucide-react';
+import { useState } from 'react';
 import {
   type Expense,
   EXPENSE_CATEGORIES,
@@ -18,7 +24,10 @@ import {
 } from '../types/budget';
 import { formatCents } from '../utils/currency';
 import { formatDayHeader, formatTransactionDateTime } from '../utils/dateFormatter';
-import { LiquidGlassCard } from './LiquidGlass';
+import { LiquidGlassCard, ModalDialog } from './LiquidGlass';
+
+// Number of category pills to show initially
+const INITIAL_CATEGORY_PILLS = 3;
 
 interface ExpensesListSectionProps {
   expenses: Expense[];
@@ -45,6 +54,24 @@ export function ExpensesListSection({
   onEditExpense,
   onDeleteExpense,
 }: ExpensesListSectionProps) {
+  const [pendingDelete, setPendingDelete] = useState<Expense | null>(null);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+
+  const handleDeleteClick = (expense: Expense) => {
+    setPendingDelete(expense);
+  };
+
+  const confirmDelete = () => {
+    if (pendingDelete) {
+      onDeleteExpense(pendingDelete.id);
+      setPendingDelete(null);
+    }
+  };
+
+  const cancelDelete = () => {
+    setPendingDelete(null);
+  };
+
   const isDateSorted = sortOption === 'DATE_DESC' || sortOption === 'DATE_ASC';
 
   const groupedByDay: { dayTitle: string; dayTotalCents: number; items: Expense[] }[] = [];
@@ -70,6 +97,11 @@ export function ExpensesListSection({
       items: expenses,
     });
   }
+
+  // Categories to display (progressive disclosure)
+  const displayCategories = showAllCategories
+    ? EXPENSE_CATEGORIES
+    : EXPENSE_CATEGORIES.slice(0, INITIAL_CATEGORY_PILLS);
 
   return (
     <LiquidGlassCard testId="expenses_list_section" className="p-4 space-y-3">
@@ -129,38 +161,60 @@ export function ExpensesListSection({
         )}
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <button
-          type="button"
-          onClick={() => onCategoryFilterChange(null)}
-          className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
-            selectedCategoryFilter === null
-              ? 'bg-[var(--accent-primary)] text-white border-transparent'
-              : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
-          }`}
-        >
-          All
-        </button>
-        {EXPENSE_CATEGORIES.map((cat) => {
-          const isSelected = selectedCategoryFilter === cat.displayName;
-          return (
+      {/* Category Filter Pills - Progressive Disclosure */}
+      <div className="space-y-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button
+            type="button"
+            onClick={() => onCategoryFilterChange(null)}
+            className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+              selectedCategoryFilter === null
+                ? 'bg-[var(--accent-primary)] text-white border-transparent'
+                : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+            }`}
+          >
+            All
+          </button>
+          {displayCategories.map((cat) => {
+            const isSelected = selectedCategoryFilter === cat.displayName;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() =>
+                  onCategoryFilterChange(isSelected ? null : cat.displayName)
+                }
+                className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                  isSelected
+                    ? 'bg-[var(--accent-primary)] text-white border-transparent'
+                    : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+                }`}
+              >
+                {cat.icon} {cat.displayName}
+              </button>
+            );
+          })}
+          {EXPENSE_CATEGORIES.length > INITIAL_CATEGORY_PILLS && (
             <button
-              key={cat.id}
               type="button"
-              onClick={() =>
-                onCategoryFilterChange(isSelected ? null : cat.displayName)
-              }
-              className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
-                isSelected
-                  ? 'bg-[var(--accent-primary)] text-white border-transparent'
-                  : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
-              }`}
+              onClick={() => setShowAllCategories(!showAllCategories)}
+              className="apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-secondary)]/70 border border-[var(--border-glass)] bg-[var(--bg-surface-muted)]/50"
+              aria-expanded={showAllCategories}
             >
-              {cat.icon} {cat.displayName}
+              {showAllCategories ? (
+                <>
+                  <ChevronUp className="w-3.5 h-3.5 mr-1" />
+                  Show Less
+                </>
+              ) : (
+                <>
+                  <MoreHorizontal className="w-3.5 h-3.5 mr-1" />
+                  {EXPENSE_CATEGORIES.length - INITIAL_CATEGORY_PILLS} More
+                </>
+              )}
             </button>
-          );
-        })}
+          )}
+        </div>
       </div>
 
       {/* Expenses List */}
@@ -261,7 +315,7 @@ export function ExpensesListSection({
 
                       <button
                         type="button"
-                        onClick={() => onDeleteExpense(expense.id)}
+                        onClick={() => handleDeleteClick(expense)}
                         aria-label={`Delete ${expense.description}`}
                         className="apple-press p-2 rounded-lg hover:bg-red-500/15 text-apple-red"
                       >
@@ -276,5 +330,45 @@ export function ExpensesListSection({
         </div>
       )}
     </LiquidGlassCard>
+
+    {/* Delete Confirmation Modal */}
+    <ModalDialog
+      open={pendingDelete !== null}
+      title="Delete Expense"
+      onClose={cancelDelete}
+    >
+      <div className="space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center shrink-0">
+            <AlertCircle className="w-5 h-5 text-apple-red" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-[var(--text-primary)]">
+              Delete &ldquo;{pendingDelete?.description}&rdquo;?
+            </p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
+              {formatCents(pendingDelete?.amountCents ?? 0, currencySymbol)} &middot; {pendingDelete?.category}
+            </p>
+          </div>
+        </div>
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={cancelDelete}
+            className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={confirmDelete}
+            className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-apple-red text-white flex items-center gap-1.5"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            Delete
+          </button>
+        </div>
+      </div>
+    </ModalDialog>
   );
 }

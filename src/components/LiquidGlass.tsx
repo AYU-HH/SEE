@@ -1,5 +1,75 @@
-import React from 'react';
-import { X } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Info } from 'lucide-react';
+
+interface TooltipProps {
+  children: React.ReactNode;
+  content: string;
+  position?: 'top' | 'bottom' | 'left' | 'right';
+  delay?: number;
+}
+
+export function Tooltip({
+  children,
+  content,
+  position = 'top',
+  delay = 300,
+}: TooltipProps) {
+  const [isVisible, setIsVisible] = useState(false);
+  const [showTimeout, setShowTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
+  const [hideTimeout, setHideTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
+
+  const show = () => {
+    if (hideTimeout) clearTimeout(hideTimeout);
+    const timeout = setTimeout(() => setIsVisible(true), delay);
+    setShowTimeout(timeout);
+  };
+
+  const hide = () => {
+    if (showTimeout) clearTimeout(showTimeout);
+    const timeout = setTimeout(() => setIsVisible(false), 100);
+    setHideTimeout(timeout);
+  };
+
+  const positionClasses = {
+    top: 'bottom-full left-1/2 -translate-x-1/2 mb-2',
+    bottom: 'top-full left-1/2 -translate-x-1/2 mt-2',
+    left: 'right-full top-1/2 -translate-y-1/2 mr-2',
+    right: 'left-full top-1/2 -translate-y-1/2 ml-2',
+  };
+
+  const arrowClasses = {
+    top: 'border-t-[var(--accent-primary)] bottom-[-4px] left-1/2 -translate-x-1/2',
+    bottom: 'border-b-[var(--accent-primary)] top-[-4px] left-1/2 -translate-x-1/2',
+    left: 'border-l-[var(--accent-primary)] right-[-4px] top-1/2 -translate-y-1/2',
+    right: 'border-r-[var(--accent-primary)] left-[-4px] top-1/2 -translate-y-1/2',
+  };
+
+  return (
+    <span
+      className="inline-flex relative"
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      onFocus={show}
+      onBlur={hide}
+    >
+      {children}
+      {isVisible && (
+        <div
+          className={`absolute z-50 ${positionClasses[position]} whitespace-nowrap animate-tab-in pointer-events-none`}
+          role="tooltip"
+        >
+          <div className="glass-modal px-3 py-1.5 rounded-lg text-[10.5px] font-medium text-[var(--text-primary)] shadow-lg">
+            {content}
+          </div>
+          <div
+            className={`absolute w-0 h-0 border-4 border-transparent ${arrowClasses[position]}`}
+            aria-hidden="true"
+          />
+        </div>
+      )}
+    </span>
+  );
+}
 
 interface LiquidGlassCardProps {
   children: React.ReactNode;

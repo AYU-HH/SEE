@@ -72,7 +72,7 @@ export function App() {
               onClick={handleExportCsv}
               aria-label="Export CSV"
               data-testid="export_csv_top_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
+              className="press-scale p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               <Download className="w-4 h-4" />
             </button>
@@ -81,7 +81,7 @@ export function App() {
               onClick={budget.cycleTheme}
               aria-label="Toggle theme"
               data-testid="theme_toggle_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
+              className="press-scale p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -186,7 +186,16 @@ export function App() {
           aria-label="Primary Navigation"
           className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px]"
         >
-          <div className="liquid-glass-strong rounded-[26px] px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-xl">
+          <div className="liquid-glass-strong rounded-[26px] px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-xl relative">
+            {/* Animated active indicator */}
+            <div
+              className="nav-indicator"
+              style={{
+                transform: `translateX(${budget.activeTab === 'dashboard' ? 0 : budget.activeTab === 'insights' ? 1 : budget.activeTab === 'calculator' ? 2 : budget.activeTab === 'notes' ? 3 : 4}00%)`,
+                width: '20%',
+              }}
+              aria-hidden="true"
+            />
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const active = budget.activeTab === id;
               return (
@@ -195,9 +204,9 @@ export function App() {
                   type="button"
                   onClick={() => budget.setActiveTab(id)}
                   data-testid={`tab_${id}`}
-                  className={`apple-press flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all ${
+                  className={`press-scale relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all z-10 ${
                     active
-                      ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                      ? 'text-[var(--accent-primary)]'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >

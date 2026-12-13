@@ -143,7 +143,7 @@ export function SettingsScreen({
                 type="button"
                 onClick={() => onSelectThemeMode(opt.mode)}
                 data-testid={`theme_btn_${opt.mode.toLowerCase()}`}
-                className={`apple-press flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all ${
+                className={`press-scale flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all ${
                   active
                     ? 'bg-[var(--bg-glass-strong)] text-[var(--accent-primary)] shadow-sm border border-[var(--border-glass)]'
                     : 'text-[var(--text-secondary)]'
@@ -176,7 +176,7 @@ export function SettingsScreen({
                 type="button"
                 onClick={() => onUpdateCurrency(cur.symbol, cur.code)}
                 data-testid={`currency_btn_${cur.code.toLowerCase()}`}
-                className={`apple-press flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+                className={`press-scale flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
                   selected
                     ? 'bg-[var(--accent-primary)] text-white border-transparent'
                     : 'bg-[var(--bg-surface-muted)] text-[var(--text-primary)] border-[var(--border-glass)]'
@@ -254,7 +254,7 @@ export function SettingsScreen({
                   setEditingLimitCategory(cat.displayName);
                   setLimitInput(centsToDecimalString(cap));
                 }}
-                className="apple-press w-full flex items-center justify-between py-2.5 text-left"
+                className="press-scale w-full flex items-center justify-between py-2.5 text-left"
               >
                 <span className="text-xs font-medium text-[var(--text-primary)]">
                   {cat.icon} {cat.displayName}
@@ -320,7 +320,7 @@ export function SettingsScreen({
               type="button"
               onClick={onLockNow}
               data-testid="lock_now_btn"
-              className="apple-press px-3 py-1 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-xs font-bold"
+              className="press-scale px-3 py-1 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-xs font-bold"
             >
               Lock Now
             </button>
@@ -338,7 +338,7 @@ export function SettingsScreen({
           type="button"
           onClick={onExportCsv}
           data-testid="settings_export_csv_btn"
-          className="apple-press w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
+          className="press-scale w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
         >
           <FileSpreadsheet className="w-4 h-4 text-[var(--accent-primary)]" />
           <span>Export Current Month Expenses (.csv)</span>
@@ -349,7 +349,7 @@ export function SettingsScreen({
             type="button"
             onClick={handleOpenBackup}
             data-testid="backup_json_btn"
-            className="apple-press py-2.5 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+            className="press-scale py-2.5 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5"
           >
             <Download className="w-4 h-4" />
             <span>Backup JSON</span>
@@ -362,7 +362,7 @@ export function SettingsScreen({
               setShowRestoreModal(true);
             }}
             data-testid="restore_json_btn"
-            className="apple-press py-2.5 px-3 rounded-xl border border-[var(--border-glass)] text-[var(--text-primary)] text-xs font-bold flex items-center justify-center gap-1.5"
+            className="press-scale py-2.5 px-3 rounded-xl border border-[var(--border-glass)] text-[var(--text-primary)] text-xs font-bold flex items-center justify-center gap-1.5"
           >
             <Upload className="w-4 h-4" />
             <span>Restore JSON</span>
@@ -410,14 +410,14 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setShowPinDialog(false)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="submit"
               data-testid="save_pin_btn"
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Enable Lock
             </button>
@@ -448,13 +448,13 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setEditingLimitCategory(null)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Save Limit
             </button>
@@ -485,7 +485,7 @@ export function SettingsScreen({
                 navigator.clipboard?.writeText(backupJson);
                 onShowToast('Backup JSON copied to clipboard');
               }}
-              className="apple-press px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-primary)]"
+              className="press-scale px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-primary)]"
             >
               Copy JSON
             </button>
@@ -500,7 +500,7 @@ export function SettingsScreen({
                 onShowToast('JSON backup downloaded');
                 setShowBackupModal(false);
               }}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Download .json
             </button>
@@ -525,7 +525,7 @@ export function SettingsScreen({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="apple-press w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
+            className="press-scale w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
           >
             Choose .json backup file
           </button>
@@ -540,14 +540,14 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setShowRestoreModal(false)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleRestoreSubmit}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Restore
             </button>

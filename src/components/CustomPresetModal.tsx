@@ -107,14 +107,14 @@ export function CustomPresetModal({
           <button
             type="button"
             onClick={onClose}
-            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+            className="press-scale px-4 py-2 h-10 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
           >
             Cancel
           </button>
           <button
             type="submit"
             data-testid="save_custom_preset_btn"
-            className="apple-press px-4 py-2 h-10 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+            className="press-scale px-4 py-2 h-10 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
           >
             Add Preset
           </button>

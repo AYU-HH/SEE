@@ -59,7 +59,7 @@ export function NotesScreen({
             type="submit"
             aria-label="Add task"
             data-testid="add_todo_btn"
-            className="apple-press h-[42px] px-3.5 rounded-xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0"
+            className="press-scale h-[42px] px-3.5 rounded-xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0"
           >
             <Plus className="w-5 h-5" />
           </button>
@@ -110,7 +110,7 @@ export function NotesScreen({
                   onClick={() => onDeleteTodo(item.id)}
                   aria-label={`Delete ${item.text}`}
                   data-testid={`delete_todo_${item.id}`}
-                  className="apple-press p-2 rounded-lg hover:bg-red-500/15 text-apple-red shrink-0"
+                  className="press-scale p-2 rounded-lg hover:bg-red-500/15 text-apple-red shrink-0"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

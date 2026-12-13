@@ -76,7 +76,7 @@ export function AddExpenseCard({
           <button
             type="button"
             onClick={() => setShowNoteField((v) => !v)}
-            className="apple-press px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-primary)]/10"
+            className="press-scale px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--accent-primary)] bg-[var(--accent-primary)]/10"
           >
             {showNoteField ? 'Hide note' : '+ Add note'}
           </button>
@@ -103,7 +103,7 @@ export function AddExpenseCard({
             type="button"
             onClick={() => onApplyPredictedAmount(predictedAmountCents)}
             data-testid="predictive_amount_chip"
-            className="apple-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-[11px] font-bold"
+            className="press-scale inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-[11px] font-bold"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>
@@ -132,7 +132,7 @@ export function AddExpenseCard({
               onClick={onOpenCalculator}
               aria-label="Open calculator"
               data-testid="open_calculator_btn"
-              className="apple-press absolute right-1.5 p-2 rounded-lg text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/10"
+              className="press-scale absolute right-1.5 p-2 rounded-lg text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/10"
             >
               <Calculator className="w-4 h-4" />
             </button>
@@ -191,7 +191,7 @@ export function AddExpenseCard({
                   onTransactionTimeChange(null);
                   setShowTimePicker(false);
                 }}
-                className="apple-press inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-500/15 text-apple-red text-[10px] font-bold shrink-0"
+                className="press-scale inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-500/15 text-apple-red text-[10px] font-bold shrink-0"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset
@@ -251,7 +251,7 @@ export function AddExpenseCard({
           <button
             type="submit"
             data-testid="add_expense_submit_btn"
-            className="apple-press h-12 px-5 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-md shrink-0"
+            className="press-scale h-12 px-5 rounded-xl bg-[var(--accent-primary)] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-md shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add</span>

@@ -144,7 +144,7 @@ export function InsightsScreen({
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
                   <div
-                    className="h-full rounded-full transition-all duration-500"
+                    className="h-full rounded-full progress-bar-fill"
                     style={{
                       width: `${Math.min(Math.max(ratio, 0), 100)}%`,
                       backgroundColor: barColor,

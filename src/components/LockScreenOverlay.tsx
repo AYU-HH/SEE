@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Delete, Lock, AlertCircle, CheckCircle, XCircle } from 'lucide-react';
+import { Delete, Lock, AlertCircle, CheckCircle } from 'lucide-react';
 
 interface LockScreenOverlayProps {
   onUnlock: (pin: string) => boolean;
@@ -174,7 +174,7 @@ export function LockScreenOverlay({ onUnlock }: LockScreenOverlayProps) {
                     type="button"
                     onClick={handleBackspace}
                     aria-label="Backspace"
-                    className="apple-press h-14 rounded-full flex items-center justify-center hover:bg-slate-500/15 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-frame)]"
+                    className="press-scale h-14 rounded-full flex items-center justify-center hover:bg-slate-500/15 text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-frame)]"
                   >
                     <Delete className="w-5 h-5" />
                   </button>
@@ -186,7 +186,7 @@ export function LockScreenOverlay({ onUnlock }: LockScreenOverlayProps) {
                   type="button"
                   onClick={() => handleDigit(key)}
                   data-testid={`pin_key_${key}`}
-                  className="apple-press h-14 rounded-full bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-xl font-semibold text-[var(--text-primary)] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-frame)]"
+                  className="press-scale h-14 rounded-full bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] text-xl font-semibold text-[var(--text-primary)] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-frame)]"
                 >
                   {key}
                 </button>

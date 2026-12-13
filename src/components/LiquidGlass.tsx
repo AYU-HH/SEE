@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, Info } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
 
 interface TooltipProps {
   children: React.ReactNode;
@@ -100,7 +100,7 @@ export function LiquidGlassCard({
         onClick={onClick}
         style={style}
         data-testid={testId}
-        className={`liquid-glass apple-press w-full text-left rounded-[20px] transition-colors ${className}`}
+        className={`liquid-glass press-scale w-full text-left rounded-[20px] transition-colors ${className}`}
       >
         {children}
       </button>
@@ -151,18 +151,35 @@ interface ModalDialogProps {
 }
 
 export function ModalDialog({ open, title, onClose, children }: ModalDialogProps) {
-  if (!open) return null;
+  const [isVisible, setIsVisible] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setIsVisible(true);
+      setIsExiting(false);
+    } else if (isVisible) {
+      setIsExiting(true);
+      const timer = setTimeout(() => {
+        setIsVisible(false);
+        onClose();
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [open, isVisible, onClose]);
+
+  if (!isVisible) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-tab-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
       <div
-        className="liquid-glass-strong w-full max-w-[390px] rounded-[24px] p-5 shadow-2xl"
+        className={`liquid-glass-strong w-full max-w-[390px] rounded-[24px] p-5 shadow-2xl ${isExiting ? 'modal-exit' : 'modal-enter'}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -171,7 +188,7 @@ export function ModalDialog({ open, title, onClose, children }: ModalDialogProps
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="apple-press p-2 rounded-full hover:bg-[var(--accent-primary)]/15 text-[var(--text-secondary)]"
+            className="press-scale p-2 rounded-full hover:bg-[var(--accent-primary)]/15 text-[var(--text-secondary)]"
           >
             <X className="w-4 h-4" />
           </button>

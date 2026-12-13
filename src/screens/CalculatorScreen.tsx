@@ -1,4 +1,4 @@
-import { Calculator, Delete, Sparkles, Info } from 'lucide-react';
+import { Calculator, Delete, Sparkles } from 'lucide-react';
 import { LiquidGlassBadge, LiquidGlassCard, Tooltip } from '../components/LiquidGlass';
 
 interface CalculatorScreenProps {
@@ -107,7 +107,7 @@ export function CalculatorScreen({
                     type="button"
                     onClick={() => onKeyClick(btn.value)}
                     data-testid={`calc_key_${btn.value}`}
-                    className={`apple-press h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
+                    className={`press-scale h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
                       btn.variant
                     )}`}
                   >
@@ -124,7 +124,7 @@ export function CalculatorScreen({
               type="button"
               onClick={() => onKeyClick('Back')}
               data-testid="calc_key_backspace"
-              className="col-span-2 apple-press h-12 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)] text-xs font-semibold flex items-center justify-center gap-1.5"
+              className="col-span-2 press-scale h-12 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)] text-xs font-semibold flex items-center justify-center gap-1.5"
             >
               <Delete className="w-4 h-4" />
               <span>Back</span>
@@ -134,7 +134,7 @@ export function CalculatorScreen({
               type="button"
               onClick={onUseInAmountClick}
               data-testid="calc_use_in_amount_btn"
-              className="col-span-3 apple-press h-12 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md"
+              className="col-span-3 press-scale h-12 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md"
             >
               <Sparkles className="w-4 h-4" />
               <span>Use in Amount</span>

@@ -1,7 +1,6 @@
 import {
   ArrowUpDown,
   Calendar,
-  ChevronDown,
   ChevronUp,
   Clock,
   MoreHorizontal,
@@ -12,9 +11,8 @@ import {
   Trash2,
   X,
   AlertCircle,
-  Check,
 } from 'lucide-react';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   type Expense,
   EXPENSE_CATEGORIES,
@@ -104,7 +102,8 @@ export function ExpensesListSection({
     : EXPENSE_CATEGORIES.slice(0, INITIAL_CATEGORY_PILLS);
 
   return (
-    <LiquidGlassCard testId="expenses_list_section" className="p-4 space-y-3">
+    <Fragment>
+      <LiquidGlassCard testId="expenses_list_section" className="p-4 space-y-3">
       {/* Header & Sort Select */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -167,7 +166,7 @@ export function ExpensesListSection({
           <button
             type="button"
             onClick={() => onCategoryFilterChange(null)}
-            className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+            className={`press-scale shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
               selectedCategoryFilter === null
                 ? 'bg-[var(--accent-primary)] text-white border-transparent'
                 : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
@@ -184,7 +183,7 @@ export function ExpensesListSection({
                 onClick={() =>
                   onCategoryFilterChange(isSelected ? null : cat.displayName)
                 }
-                className={`apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                className={`press-scale shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
                   isSelected
                     ? 'bg-[var(--accent-primary)] text-white border-transparent'
                     : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
@@ -198,7 +197,7 @@ export function ExpensesListSection({
             <button
               type="button"
               onClick={() => setShowAllCategories(!showAllCategories)}
-              className="apple-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-secondary)]/70 border border-[var(--border-glass)] bg-[var(--bg-surface-muted)]/50"
+              className="press-scale shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-secondary)]/70 border border-[var(--border-glass)] bg-[var(--bg-surface-muted)]/50"
               aria-expanded={showAllCategories}
             >
               {showAllCategories ? (
@@ -213,6 +212,40 @@ export function ExpensesListSection({
                 </>
               )}
             </button>
+          )}
+          {EXPENSE_CATEGORIES.length > INITIAL_CATEGORY_PILLS && (
+            <div
+              className={`overflow-hidden transition-all duration-300 ${
+                showAllCategories ? 'disclose-enter' : 'disclose-exit'
+              }`}
+              style={{
+                maxHeight: showAllCategories ? '500px' : '0',
+                opacity: showAllCategories ? 1 : 0,
+              }}
+              aria-hidden={!showAllCategories}
+            >
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pt-1">
+                {EXPENSE_CATEGORIES.slice(INITIAL_CATEGORY_PILLS).map((cat) => {
+                  const isSelected = selectedCategoryFilter === cat.displayName;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() =>
+                        onCategoryFilterChange(isSelected ? null : cat.displayName)
+                      }
+                      className={`press-scale shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                        isSelected
+                          ? 'bg-[var(--accent-primary)] text-white border-transparent'
+                          : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] border-[var(--border-glass)]'
+                      }`}
+                    >
+                      {cat.icon} {cat.displayName}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           )}
         </div>
       </div>
@@ -308,7 +341,7 @@ export function ExpensesListSection({
                         type="button"
                         onClick={() => onEditExpense(expense)}
                         aria-label={`Edit ${expense.description}`}
-                        className="apple-press p-2 rounded-lg hover:bg-slate-500/15 text-[var(--text-secondary)]"
+                        className="press-scale p-2 rounded-lg hover:bg-slate-500/15 text-[var(--text-secondary)]"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -317,7 +350,7 @@ export function ExpensesListSection({
                         type="button"
                         onClick={() => handleDeleteClick(expense)}
                         aria-label={`Delete ${expense.description}`}
-                        className="apple-press p-2 rounded-lg hover:bg-red-500/15 text-apple-red"
+                        className="press-scale p-2 rounded-lg hover:bg-red-500/15 text-apple-red"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -331,8 +364,8 @@ export function ExpensesListSection({
       )}
     </LiquidGlassCard>
 
-    {/* Delete Confirmation Modal */}
-    <ModalDialog
+      {/* Delete Confirmation Modal */}
+      <ModalDialog
       open={pendingDelete !== null}
       title="Delete Expense"
       onClose={cancelDelete}
@@ -355,14 +388,14 @@ export function ExpensesListSection({
           <button
             type="button"
             onClick={cancelDelete}
-            className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+            className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={confirmDelete}
-            className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-apple-red text-white flex items-center gap-1.5"
+            className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-apple-red text-white flex items-center gap-1.5"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Delete
@@ -370,5 +403,6 @@ export function ExpensesListSection({
         </div>
       </div>
     </ModalDialog>
+    </Fragment>
   );
 }

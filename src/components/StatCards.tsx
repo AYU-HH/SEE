@@ -65,7 +65,7 @@ export function StatCards({
           <p className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             INCOME
           </p>
-          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate">
+          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate stat-value">
             {formatCents(monthlyIncomeCents, currencySymbol)}
           </p>
         </LiquidGlassCard>
@@ -83,7 +83,7 @@ export function StatCards({
           <p className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             EXPENSES
           </p>
-          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate">
+          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate stat-value">
             {formatCents(totalExpensesCents, currencySymbol)}
           </p>
         </LiquidGlassCard>
@@ -103,7 +103,7 @@ export function StatCards({
           </p>
           <p
             style={{ color: remainingColor }}
-            className="mt-0.5 text-[13px] font-extrabold truncate"
+            className="mt-0.5 text-[13px] font-extrabold truncate stat-value"
           >
             {formatCents(remainingBudgetCents, currencySymbol)}
           </p>
@@ -148,7 +148,7 @@ export function StatCards({
         </div>
         <div className="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+            className={`h-full rounded-full progress-bar-fill ${barColor}`}
             style={{ width: `${Math.min(Math.max(percentageUsed, 0), 100)}%` }}
           />
         </div>

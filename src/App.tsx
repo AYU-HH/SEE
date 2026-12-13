@@ -61,7 +61,7 @@ export function App() {
     <div className="min-h-screen bg-[var(--bg-backdrop)] sm:py-4">
       <div className="max-w-[430px] mx-auto min-h-screen sm:min-h-[calc(100vh-2rem)] sm:rounded-[32px] sm:border sm:border-[var(--border-glass)] sm:shadow-2xl bg-[var(--bg-frame)] flex flex-col relative overflow-x-hidden">
         {/* Top App Bar */}
-        <header className="sticky top-0 z-30 liquid-glass-strong rounded-b-[20px] px-4 py-3 flex items-center justify-between">
+        <header className="sticky top-0 z-30 pt-safe liquid-glass-strong rounded-b-[20px] px-4 py-3 flex items-center justify-between">
           <div className="w-16" />
           <h1 className="text-base font-bold tracking-tight text-[var(--text-primary)] truncate">
             Budget Calculator
@@ -184,7 +184,7 @@ export function App() {
         {/* Bottom Floating Navigation Bar */}
         <nav
           aria-label="Primary Navigation"
-          className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px]"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px] pb-safe"
         >
           <div className="liquid-glass-strong rounded-[26px] px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-xl relative">
             {/* Animated active indicator */}

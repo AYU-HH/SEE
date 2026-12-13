@@ -46,6 +46,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+
+.pb-safe { padding-bottom: var(--safe-area-inset-bottom); }
+.pt-safe { padding-top: var(--safe-area-inset-top); }
+.pl-safe { padding-left: var(--safe-area-inset-left); }
+.pr-safe { padding-right: var(--safe-area-inset-right); }
+
+[data-theme='LIGHT']  { --status-bar-bg: #E8D2B5; --status-bar-style: light; }
+[data-theme='DARK']   { --status-bar-bg: #0F121C; --status-bar-style: dark; }
+[data-theme='MIDNIGHT'] { --status-bar-bg: #000000; --status-bar-style: dark; }
+
 html,
 body {
   margin: 0;

@@ -179,7 +179,7 @@ export function ModalDialog({ open, title, onClose, children }: ModalDialogProps
       aria-label={title}
     >
       <div
-        className={`liquid-glass-strong w-full max-w-[390px] rounded-[24px] p-5 shadow-2xl ${isExiting ? 'modal-exit' : 'modal-enter'}`}
+        className={`liquid-glass-strong w-full max-w-[390px] rounded-[24px] p-5 shadow-2xl pb-safe ${isExiting ? 'modal-exit' : 'modal-enter'}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">

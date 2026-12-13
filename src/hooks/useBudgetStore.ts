@@ -16,13 +16,12 @@ import {
 } from '../types/budget';
 import { calculateBudgetHealth } from '../utils/budgetHealth';
 import { centsToDecimalString, formatCents, parseToCents } from '../utils/currency';
-import {
-  formatShortMonthLabel,
-  getCurrentMonthYear,
-  shiftMonthYear,
-} from '../utils/dateFormatter';
 import { evaluateExpression, formatCalcResult, getLastAnswer, setLastAnswer } from '../utils/mathEvaluator';
+import { formatShortMonthLabel, getCurrentMonthYear, shiftMonthYear } from '../utils/dateFormatter';
 import { storage } from '../utils/storage';
+
+// Capacitor plugins (web-safe - no-op on web)
+import { StatusBar, Style } from '@capacitor/status-bar';
 
 const STORAGE_KEY = 'budget_calculator_store_v1';
 const INITIALIZED_MONTHS_KEY = 'budget_calculator_init_months_v1';
@@ -137,6 +136,16 @@ export function useBudgetStore() {
         mode === 'LIGHT' ? '#F6F8FC' : mode === 'MIDNIGHT' ? '#000000' : '#0F121C'
       );
     }
+    // Update Capacitor StatusBar to match theme
+    const updateStatusBar = async () => {
+      const style = getComputedStyle(document.documentElement);
+      const bgColor = style.getPropertyValue('--status-bar-bg').trim();
+      const isLight = mode === 'LIGHT';
+      await StatusBar.setStyle({ style: isLight ? Style.Light : Style.Dark });
+      await StatusBar.setBackgroundColor({ color: bgColor });
+      await StatusBar.setOverlaysWebView({ overlay: true });
+    };
+    updateStatusBar();
   }, [store.settings.themeMode]);
 
   const showToast = useCallback((message: string, canUndo = false) => {

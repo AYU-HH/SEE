@@ -51,13 +51,13 @@ export function StatCards({
       {/* 3 KPI Cards */}
       <div className="grid grid-cols-3 gap-2">
         <LiquidGlassCard
-          tintHex="#0066CC"
+          tintHex="#590907"
           onClick={onEditIncomeClick}
           testId="kpi_card_income"
           className="p-3 rounded-[18px]"
         >
           <div className="flex items-center justify-between mb-2">
-            <LiquidGlassBadge tintHex="#2997FF" className="w-7 h-7 rounded-full">
+            <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
               <Wallet className="w-3.5 h-3.5" />
             </LiquidGlassBadge>
             <Pencil className="w-3 h-3 text-[var(--accent-primary)] opacity-80" />
@@ -65,25 +65,25 @@ export function StatCards({
           <p className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             INCOME
           </p>
-          <p className="mt-0.5 text-[13px] font-extrabold text-[#2997FF] truncate">
+          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate stat-value">
             {formatCents(monthlyIncomeCents, currencySymbol)}
           </p>
         </LiquidGlassCard>
 
         <LiquidGlassCard
-          tintHex="#FF3B30"
+          tintHex="#590907"
           testId="kpi_card_expenses"
           className="p-3 rounded-[18px]"
         >
           <div className="flex items-center justify-between mb-2">
-            <LiquidGlassBadge tintHex="#FF3B30" className="w-7 h-7 rounded-full">
+            <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
               <Receipt className="w-3.5 h-3.5" />
             </LiquidGlassBadge>
           </div>
           <p className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             EXPENSES
           </p>
-          <p className="mt-0.5 text-[13px] font-extrabold text-apple-red truncate">
+          <p className="mt-0.5 text-[13px] font-extrabold text-[var(--accent-primary)] truncate stat-value">
             {formatCents(totalExpensesCents, currencySymbol)}
           </p>
         </LiquidGlassCard>
@@ -103,7 +103,7 @@ export function StatCards({
           </p>
           <p
             style={{ color: remainingColor }}
-            className="mt-0.5 text-[13px] font-extrabold truncate"
+            className="mt-0.5 text-[13px] font-extrabold truncate stat-value"
           >
             {formatCents(remainingBudgetCents, currencySymbol)}
           </p>
@@ -148,7 +148,7 @@ export function StatCards({
         </div>
         <div className="w-full h-2 rounded-full bg-slate-500/20 overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+            className={`h-full rounded-full progress-bar-fill ${barColor}`}
             style={{ width: `${Math.min(Math.max(percentageUsed, 0), 100)}%` }}
           />
         </div>

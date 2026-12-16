@@ -116,7 +116,7 @@ export function InsightsScreen({
       {/* Category Budget Limits Progress Bars */}
       <LiquidGlassCard testId="category_limits_progress_card" className="p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-[var(--accent-primary)]" />
+          <ShieldAlert className="w-4 h-4 text-[var(--text-primary)]" />
           <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             CATEGORY BUDGET LIMITS
           </h3>
@@ -144,7 +144,7 @@ export function InsightsScreen({
                 </div>
                 <div className="w-full h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
                   <div
-                    className="h-full rounded-full transition-all duration-500"
+                    className="h-full rounded-full progress-bar-fill"
                     style={{
                       width: `${Math.min(Math.max(ratio, 0), 100)}%`,
                       backgroundColor: barColor,
@@ -160,7 +160,7 @@ export function InsightsScreen({
       {/* Top 5 Expenses */}
       <LiquidGlassCard testId="top_expenses_card" className="p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <LiquidGlassBadge tintHex="#2997FF" className="w-6 h-6 rounded-full">
+          <LiquidGlassBadge tintHex="#590907" className="w-6 h-6 rounded-full">
             <Award className="w-3.5 h-3.5" />
           </LiquidGlassBadge>
           <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -177,7 +177,7 @@ export function InsightsScreen({
               return (
                 <div key={item.description} className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <LiquidGlassBadge tintHex="#2997FF" className="w-6 h-6 rounded-full text-[11px] font-bold shrink-0">
+                    <LiquidGlassBadge tintHex="#590907" className="w-6 h-6 rounded-full text-[11px] font-bold shrink-0">
                       {idx + 1}
                     </LiquidGlassBadge>
                     <span className="text-xs font-semibold text-[var(--text-primary)] truncate">

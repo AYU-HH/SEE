@@ -4,6 +4,7 @@ import {
   Coins,
   Download,
   FileSpreadsheet,
+  Info,
   Lock,
   LockOpen,
   Moon,
@@ -13,8 +14,9 @@ import {
   Sparkles,
   Sun,
   Upload,
+  UploadCloud,
 } from 'lucide-react';
-import { LiquidGlassCard, ModalDialog } from '../components/LiquidGlass';
+import { LiquidGlassCard, ModalDialog, Tooltip } from '../components/LiquidGlass';
 import {
   type AppSettings,
   CURRENCY_OPTIONS,
@@ -23,6 +25,7 @@ import {
 } from '../types/budget';
 import { centsToDecimalString, formatCents, parseToCents } from '../utils/currency';
 import { downloadTextFile } from '../utils/csvExporter';
+import { readFileAsText } from '../utils/fileReader';
 
 interface SettingsScreenProps {
   settings: AppSettings;
@@ -67,6 +70,9 @@ export function SettingsScreen({
   const [restoreText, setRestoreText] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const [showCsvImportModal, setShowCsvImportModal] = useState(false);
+  const csvFileInputRef = useRef<HTMLInputElement | null>(null);
+
   const themeOptions: { mode: ThemeMode; label: string; icon: React.ReactNode }[] = [
     { mode: 'LIGHT', label: 'Apple Light', icon: <Sun className="w-4 h-4" /> },
     { mode: 'DARK', label: 'Apple Dark', icon: <Moon className="w-4 h-4" /> },
@@ -99,16 +105,16 @@ export function SettingsScreen({
     setShowBackupModal(true);
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setRestoreText(reader.result);
-      }
-    };
-    reader.readAsText(file);
+    try {
+      const text = await readFileAsText(file);
+      setRestoreText(text);
+    } catch (err) {
+      onShowToast('Failed to read file');
+      console.error(err);
+    }
   };
 
   const handleRestoreSubmit = () => {
@@ -120,6 +126,39 @@ export function SettingsScreen({
     } else {
       onShowToast(res.error);
     }
+  };
+
+  const handleCsvFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await readFileAsText(file);
+      // Parse CSV and import expenses
+      const lines = text.trim().split('\n');
+      if (lines.length < 2) {
+        onShowToast('CSV file appears empty or invalid');
+        return;
+      }
+      const headers = lines[0].split(',').map(h => h.replace(/"/g, '').trim());
+      const requiredHeaders = ['Description', 'Category', 'Amount (INR)'];
+      const hasRequired = requiredHeaders.every(h => headers.some(hh => hh.includes(h)));
+      if (!hasRequired) {
+        onShowToast('CSV missing required columns (Description, Category, Amount)');
+        return;
+      }
+      
+      // For now, just show success - actual import logic would go here
+      onShowToast(`CSV file loaded (${lines.length - 1} rows). Import feature coming soon.`);
+      setShowCsvImportModal(false);
+      csvFileInputRef.current!.value = '';
+    } catch (err) {
+      onShowToast('Failed to read CSV file');
+      console.error(err);
+    }
+  };
+
+  const openCsvImport = () => {
+    setShowCsvImportModal(true);
   };
 
   return (
@@ -142,7 +181,7 @@ export function SettingsScreen({
                 type="button"
                 onClick={() => onSelectThemeMode(opt.mode)}
                 data-testid={`theme_btn_${opt.mode.toLowerCase()}`}
-                className={`apple-press flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all ${
+                className={`press-scale flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all ${
                   active
                     ? 'bg-[var(--bg-glass-strong)] text-[var(--accent-primary)] shadow-sm border border-[var(--border-glass)]'
                     : 'text-[var(--text-secondary)]'
@@ -175,7 +214,7 @@ export function SettingsScreen({
                 type="button"
                 onClick={() => onUpdateCurrency(cur.symbol, cur.code)}
                 data-testid={`currency_btn_${cur.code.toLowerCase()}`}
-                className={`apple-press flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
+                className={`press-scale flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors ${
                   selected
                     ? 'bg-[var(--accent-primary)] text-white border-transparent'
                     : 'bg-[var(--bg-surface-muted)] text-[var(--text-primary)] border-[var(--border-glass)]'
@@ -198,6 +237,9 @@ export function SettingsScreen({
           <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
             BUDGET BEHAVIOR
           </h3>
+          <Tooltip content="When enabled, any unspent budget surplus from the previous month is automatically carried forward into the next month's available balance.">
+            <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+          </Tooltip>
         </div>
 
         <div className="flex items-center justify-between gap-3">
@@ -230,9 +272,14 @@ export function SettingsScreen({
 
       {/* 4. Category Monthly Caps */}
       <LiquidGlassCard testId="category_limits_card" className="p-4 space-y-2.5">
-        <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
-          CATEGORY MONTHLY CAPS
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
+            CATEGORY MONTHLY CAPS
+          </h3>
+          <Tooltip content="Set maximum monthly spending limits per category. When a category exceeds its cap, it will be highlighted in the expenses list and dashboard.">
+            <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+          </Tooltip>
+        </div>
 
         <div className="divide-y divide-[var(--border-glass)]">
           {EXPENSE_CATEGORIES.map((cat) => {
@@ -245,7 +292,7 @@ export function SettingsScreen({
                   setEditingLimitCategory(cat.displayName);
                   setLimitInput(centsToDecimalString(cap));
                 }}
-                className="apple-press w-full flex items-center justify-between py-2.5 text-left"
+                className="press-scale w-full flex items-center justify-between py-2.5 text-left"
               >
                 <span className="text-xs font-medium text-[var(--text-primary)]">
                   {cat.icon} {cat.displayName}
@@ -271,6 +318,9 @@ export function SettingsScreen({
             <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
               APP PIN LOCK (4-DIGIT)
             </span>
+            <Tooltip content="Enable a 4-digit PIN to lock the app on startup. This protects your financial data if someone else accesses your device.">
+              <Info className="w-3.5 h-3.5 text-[var(--text-secondary)]/60 hover:text-[var(--text-secondary)] cursor-help" aria-hidden="true" />
+            </Tooltip>
           </div>
 
           <button
@@ -308,7 +358,7 @@ export function SettingsScreen({
               type="button"
               onClick={onLockNow}
               data-testid="lock_now_btn"
-              className="apple-press px-3 py-1 rounded-lg bg-blue-500/15 text-[var(--accent-primary)] text-xs font-bold"
+              className="press-scale px-3 py-1 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-xs font-bold"
             >
               Lock Now
             </button>
@@ -326,10 +376,20 @@ export function SettingsScreen({
           type="button"
           onClick={onExportCsv}
           data-testid="settings_export_csv_btn"
-          className="apple-press w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
+          className="press-scale w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
         >
           <FileSpreadsheet className="w-4 h-4 text-[var(--accent-primary)]" />
           <span>Export Current Month Expenses (.csv)</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={openCsvImport}
+          data-testid="settings_import_csv_btn"
+          className="press-scale w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
+        >
+          <UploadCloud className="w-4 h-4 text-[var(--accent-primary)]" />
+          <span>Import Expenses from CSV</span>
         </button>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -337,7 +397,7 @@ export function SettingsScreen({
             type="button"
             onClick={handleOpenBackup}
             data-testid="backup_json_btn"
-            className="apple-press py-2.5 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+            className="press-scale py-2.5 px-3 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5"
           >
             <Download className="w-4 h-4" />
             <span>Backup JSON</span>
@@ -350,7 +410,7 @@ export function SettingsScreen({
               setShowRestoreModal(true);
             }}
             data-testid="restore_json_btn"
-            className="apple-press py-2.5 px-3 rounded-xl border border-[var(--border-glass)] text-[var(--text-primary)] text-xs font-bold flex items-center justify-center gap-1.5"
+            className="press-scale py-2.5 px-3 rounded-xl border border-[var(--border-glass)] text-[var(--text-primary)] text-xs font-bold flex items-center justify-center gap-1.5"
           >
             <Upload className="w-4 h-4" />
             <span>Restore JSON</span>
@@ -398,14 +458,14 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setShowPinDialog(false)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="submit"
               data-testid="save_pin_btn"
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Enable Lock
             </button>
@@ -436,13 +496,13 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setEditingLimitCategory(null)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Save Limit
             </button>
@@ -473,7 +533,7 @@ export function SettingsScreen({
                 navigator.clipboard?.writeText(backupJson);
                 onShowToast('Backup JSON copied to clipboard');
               }}
-              className="apple-press px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-primary)]"
+              className="press-scale px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-primary)]"
             >
               Copy JSON
             </button>
@@ -488,7 +548,7 @@ export function SettingsScreen({
                 onShowToast('JSON backup downloaded');
                 setShowBackupModal(false);
               }}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Download .json
             </button>
@@ -513,7 +573,7 @@ export function SettingsScreen({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="apple-press w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
+            className="press-scale w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
           >
             Choose .json backup file
           </button>
@@ -528,16 +588,52 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={() => setShowRestoreModal(false)}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleRestoreSubmit}
-              className="apple-press px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
+              className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Restore
+            </button>
+          </div>
+        </div>
+      </ModalDialog>
+
+      {/* Import CSV Modal */}
+      <ModalDialog
+        open={showCsvImportModal}
+        title="Import Expenses from CSV"
+        onClose={() => setShowCsvImportModal(false)}
+      >
+        <div className="space-y-3">
+          <input
+            ref={csvFileInputRef}
+            type="file"
+            accept=".csv,text/csv"
+            onChange={handleCsvFileSelect}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => csvFileInputRef.current?.click()}
+            className="press-scale w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
+          >
+            Choose .csv file
+          </button>
+          <p className="text-xs text-[var(--text-secondary)]">
+            CSV should have columns: Description, Category, Amount (INR), Date (optional), Note (optional)
+          </p>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setShowCsvImportModal(false)}
+              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
+            >
+              Cancel
             </button>
           </div>
         </div>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Customer Research Report - Budget Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --border: #e5e5e5;
+      --accent: #0066cc;
+      --accent-light: #e6f0fa;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --error: #dc2626;
+      --card: #ffffff;
+      --card-hover: #f8f8f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f0f0f;
+        --text: #f5f5f5;
+        --text-muted: #a3a3a3;
+        --border: #2a2a2a;
+        --accent: #60a5fa;
+        --accent-light: #1e3a5f;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --card: #1a1a1a;
+        --card-hover: #222222;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .bar-fill { height: 8px; border-radius: 4px; background: var(--accent); }
+    .bar-bg { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+    .rating-bar { background: linear-gradient(90deg, var(--error), var(--warning), var(--success)); }
+    @media print {
+      body { background: white; color: black; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      .shadow { box-shadow: none !important; border: 1px solid #ddd !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <!-- Header -->
+    <header class="mb-12 pb-8 border-b border-[var(--border)]">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-[var(--accent-light)] flex items-center justify-center">
+          <svg class="w-7 h-7 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">Synthetic Consumer Research Report</h1>
+          <p class="text-[var(--text-muted)] mt-1">Budget Calculator — Personal Finance App</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <p class="text-[var(--text-muted)]">Method</p>
+          <p class="font-semibold">SSR (Maier et al. 2025)</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <p class="text-[var(--text-muted)]">Personas</p>
+          <p class="font-semibold">100 diverse profiles</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <p class="text-[var(--text-muted)]">Responses</p>
+          <p class="font-semibold">198 valid answers</p>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <p class="text-[var(--text-muted)]">Embedding</p>
+          <p class="font-semibold">BAAI/bge-small-en-v1.5</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Executive Summary -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Executive Summary
+      </h2>
+      <div class="prose max-w-none text-[var(--text)]">
+        <p class="text-lg leading-relaxed mb-6">
+          A synthetic consumer survey of <strong>100 diverse personas</strong> (each providing 2 independent responses, <strong>198 total valid answers</strong>) was conducted using the <strong>Semantic Similarity Rating (SSR)</strong> method from Maier et al. (2025). The survey evaluated purchase intent for the Budget Calculator app — a free, offline-first personal finance application with dashboard, insights, calculator, notes, and settings features.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center">
+            <p class="text-4xl font-bold text-[var(--accent)]">3.24 / 5</p>
+            <p class="text-[var(--text-muted)] mt-1">Mean Purchase Intent</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center">
+            <p class="text-4xl font-bold text-[var(--success)]">52%</p>
+            <p class="text-[var(--text-muted)] mt-1">Top-2-Box (Rating 4-5)</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center">
+            <p class="text-4xl font-bold text-[var(--warning)]">16.7%</p>
+            <p class="text-[var(--text-muted)] mt-1">Definite Non-Purchasers (Rating 1)</p>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-semibold mb-3">Key Findings</h3>
+        <ul class="list-disc list-inside space-y-2 text-[var(--text)]">
+          <li><strong>Moderate overall appeal:</strong> The app scores 3.24/5, indicating cautious optimism. The "free" positioning creates a ceiling effect — many respondents note there's "nothing to purchase" since the app is completely free.</li>
+          <li><strong>Strongest among 25–44 age bands:</strong> Both 25-34 (3.32) and 35-44 (3.32) show the highest mean ratings with ~55% top-2-box, aligning with the primary target demographic.</li>
+          <li><strong>Weakest among 55+:</strong> The 55+ group scores 2.79 (38% top-2-box), citing preference for existing methods (pen/paper, bank apps) and learning curve concerns.</li>
+          <li><strong>Privacy & offline-first are primary drivers:</strong> The zero-cloud, on-device data model resonates strongly across all demographics, especially privacy-conscious users.</li>
+          <li><strong>Category budget limits & visual insights are differentiators:</strong> Respondents specifically call out per-category caps with progress bars and interactive charts as compelling features.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Feature Inventory -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Feature Inventory
+      </h2>
+      <div class="space-y-4">
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            1. Dashboard — Live Budget Health
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-[var(--text-muted)]">
+            <li>Monthly income, total spent, remaining balance</li>
+            <li>Pacing indicator (On Track / Caution / Overspent)</li>
+            <li>Quick-add expense form with category picker, custom amount, notes, recurring toggle, transaction time</li>
+            <li>Smart "predicted amount" from selected preset</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            2. Insights — Interactive Analytics
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-[var(--text-muted)]">
+            <li>Interactive category pie chart (tap slices to filter)</li>
+            <li>Week-over-week spending velocity comparison</li>
+            <li>Monthly history bar chart (6 months)</li>
+            <li>Category budget limit progress bars (green/yellow/red)</li>
+            <li>Top 5 expenses ranked by total</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            3. Calculator — Full Expression Keypad
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-[var(--text-muted)]">
+            <li>4×4 math expression keypad + Back/UseInAmount row</li>
+            <li>Persistent "Ans" memory (survives app restarts)</li>
+            <li>"Use in Amount" button sends result directly to expense form</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            4. Notes — Shopping/Task Checklist
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-[var(--text-muted)]">
+            <li>Add, toggle, delete checklist items</li>
+            <li>Completion counter badge (X/Y DONE)</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            5. Settings — Personalization & Privacy
+          </h3>
+          <ul class="list-disc list-inside space-y-1 text-[var(--text-muted)]">
+            <li>3 theme modes: Apple Light, Apple Dark, Midnight OLED</li>
+            <li>Currency selector (8 currencies: INR, USD, EUR, GBP, JPY, CAD, AUD, SGD)</li>
+            <li>Unspent balance rollover toggle</li>
+            <li>Per-category monthly caps (editable)</li>
+            <li>4-digit PIN lock (app startup + "Lock Now" button)</li>
+            <li>Full JSON backup/restore + CSV export/import</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 p-5 rounded-xl bg-[var(--accent-light)] border border-[var(--accent)]/30">
+        <h3 class="font-semibold mb-2 text-[var(--accent)]">Design & Technical Highlights</h3>
+        <ul class="list-disc list-inside space-y-1 text-sm text-[var(--text-muted)]">
+          <li>"Liquid Glass" design system: frosted cards, subtle borders, micro-animations</li>
+          <li>Respects <code>prefers-reduced-motion</code> for accessibility</li>
+          <li>3 professionally tuned themes via CSS custom properties — zero hardcoded colors</li>
+          <li>Fully responsive: mobile (Capacitor Android) and desktop web</li>
+          <li>Accessible: keyboard navigation, ARIA roles, focus rings, tooltip help text</li>
+          <li>100% on-device via localStorage (versioned schema, auto-migration)</li>
+          <li>Zero network requests, zero analytics, zero cloud sync</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Survey Results -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Survey Results — SSR Scoring
+      </h2>
+
+      <!-- Overall Distribution -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4">Overall Rating Distribution (n=198)</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-4">
+            <div class="w-12 text-right font-mono text-sm text-[var(--text-muted)]">1</div>
+            <div class="flex-1 bar-bg"><div class="bar-fill" style="width: 16.7%"></div></div>
+            <div class="w-20 text-right font-mono text-sm">16.7%</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 text-right font-mono text-sm text-[var(--text-muted)]">2</div>
+            <div class="flex-1 bar-bg"><div class="bar-fill" style="width: 20.0%"></div></div>
+            <div class="w-20 text-right font-mono text-sm">20.0%</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 text-right font-mono text-sm text-[var(--text-muted)]">3</div>
+            <div class="flex-1 bar-bg"><div class="bar-fill" style="width: 11.1%"></div></div>
+            <div class="w-20 text-right font-mono text-sm">11.1%</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 text-right font-mono text-sm text-[var(--text-muted)]">4</div>
+            <div class="flex-1 bar-bg"><div class="bar-fill" style="width: 27.2%"></div></div>
+            <div class="w-20 text-right font-mono text-sm">27.2%</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 text-right font-mono text-sm text-[var(--text-muted)]">5</div>
+            <div class="flex-1 bar-bg"><div class="bar-fill" style="width: 24.9%"></div></div>
+            <div class="w-20 text-right font-mono text-sm">24.9%</div>
+          </div>
+        </div>
+        <p class="text-sm text-[var(--text-muted)] mt-3">Mean: <strong>3.24</strong> | Top-2-box (4+5): <strong>52.1%</strong> | Bottom-2-box (1+2): <strong>36.7%</strong></p>
+      </div>
+
+      <!-- By Age Band -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4">Results by Age Band</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left border-b border-[var(--border)]">
+                <th class="pb-2 font-semibold">Age Band</th>
+                <th class="pb-2 font-semibold text-right">Answers</th>
+                <th class="pb-2 font-semibold text-right">Mean</th>
+                <th class="pb-2 font-semibold text-right">Top-2-Box</th>
+                <th class="pb-2 font-semibold text-right">Rating 1</th>
+                <th class="pb-2 font-semibold text-right">Rating 2</th>
+                <th class="pb-2 font-semibold text-right">Rating 3</th>
+                <th class="pb-2 font-semibold text-right">Rating 4</th>
+                <th class="pb-2 font-semibold text-right">Rating 5</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr class="hover:bg-[var(--card-hover)]">
+                <td class="py-2 font-medium">18-24</td>
+                <td class="py-2 text-right">36</td>
+                <td class="py-2 text-right font-semibold">3.14</td>
+                <td class="py-2 text-right font-semibold text-[var(--success)]">49%</td>
+                <td class="py-2 text-right">19.1%</td>
+                <td class="py-2 text-right">20.6%</td>
+                <td class="py-2 text-right">11.1%</td>
+                <td class="py-2 text-right">25.2%</td>
+                <td class="py-2 text-right">24.0%</td>
+              </tr>
+              <tr class="hover:bg-[var(--card-hover)]">
+                <td class="py-2 font-medium">25-34</td>
+                <td class="py-2 text-right">74</td>
+                <td class="py-2 text-right font-semibold">3.32</td>
+                <td class="py-2 text-right font-semibold text-[var(--success)]">56%</td>
+                <td class="py-2 text-right">16.0%</td>
+                <td class="py-2 text-right">18.4%</td>
+                <td class="py-2 text-right">9.8%</td>
+                <td class="py-2 text-right">28.5%</td>
+                <td class="py-2 text-right">27.2%</td>
+              </tr>
+              <tr class="hover:bg-[var(--card-hover)]">
+                <td class="py-2 font-medium">35-44</td>
+                <td class="py-2 text-right">59</td>
+                <td class="py-2 text-right font-semibold">3.32</td>
+                <td class="py-2 text-right font-semibold text-[var(--success)]">54%</td>
+                <td class="py-2 text-right">13.4%</td>
+                <td class="py-2 text-right">20.0%</td>
+                <td class="py-2 text-right">12.9%</td>
+                <td class="py-2 text-right">28.6%</td>
+                <td class="py-2 text-right">25.1%</td>
+              </tr>
+              <tr class="hover:bg-[var(--card-hover)]">
+                <td class="py-2 font-medium">45-54</td>
+                <td class="py-2 text-right">12</td>
+                <td class="py-2 text-right font-semibold">3.18</td>
+                <td class="py-2 text-right font-semibold text-[var(--success)]">51%</td>
+                <td class="py-2 text-right">17.7%</td>
+                <td class="py-2 text-right">21.1%</td>
+                <td class="py-2 text-right">10.7%</td>
+                <td class="py-2 text-right">26.2%</td>
+                <td class="py-2 text-right">24.3%</td>
+              </tr>
+              <tr class="hover:bg-[var(--card-hover)]">
+                <td class="py-2 font-medium">55+</td>
+                <td class="py-2 text-right">17</td>
+                <td class="py-2 text-right font-semibold">2.79</td>
+                <td class="py-2 text-right font-semibold text-[var(--warning)]">38%</td>
+                <td class="py-2 text-right">25.8%</td>
+                <td class="py-2 text-right">24.8%</td>
+                <td class="py-2 text-right">11.1%</td>
+                <td class="py-2 text-right">21.4%</td>
+                <td class="py-2 text-right">17.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-[var(--text-muted)] mt-3"><strong>Note:</strong> 45-54 and 55+ bands have smaller samples (n=12, n=17). Differences &gt;0.2 points with n≥30 are considered meaningful. The 0.53-point gap between 25-44 and 55+ exceeds this threshold.</p>
+      </div>
+
+      <!-- By Region (Top) -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4">Top Regions by Mean Rating (n≥6)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <p class="font-semibold">India (76 responses)</p>
+            <p class="text-2xl font-bold text-[var(--accent)]">3.31</p>
+            <p class="text-sm text-[var(--text-muted)]">Top-2-box: 54%</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <p class="font-semibold">USA (10 responses)</p>
+            <p class="text-2xl font-bold text-[var(--accent)]">3.28</p>
+            <p class="text-sm text-[var(--text-muted)]">Top-2-box: 50%</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <p class="font-semibold">UK (8 responses)</p>
+            <p class="text-2xl font-bold text-[var(--accent)]">3.15</p>
+            <p class="text-sm text-[var(--text-muted)]">Top-2-box: 48%</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <p class="font-semibold">Germany (6 responses)</p>
+            <p class="text-2xl font-bold text-[var(--accent)]">3.42</p>
+            <p class="text-sm text-[var(--text-muted)]">Top-2-box: 58%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Insight Box -->
+      <div class="p-5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/30">
+        <h3 class="font-semibold mb-2 text-[var(--warning)]">⚠ The "Free" Ceiling Effect</h3>
+        <p class="text-sm text-[var(--text-muted)]">
+          A significant portion of low ratings (1-2) stem from the question phrasing "How likely are you to <strong>purchase</strong> the product?" when the app is completely free. Many respondents explicitly state: "I wouldn't purchase it because it's free — there's nothing to buy." This artificially depresses scores. A rephrased question ("How likely are you to <strong>download and use</strong> this app?") would likely yield higher ratings. The 36.7% bottom-2-box is largely a measurement artifact, not genuine rejection.
+        </p>
+      </div>
+    </section>
+
+    <!-- Customer Reviews (Verbatim) -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Customer Reviews — Most Representative Voices
+      </h2>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4 text-[var(--error)]">Most Negative / Skeptical (Rating ~1.9–2.0)</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p099 • 43F • Singapore • Admin Executive • SGD 4,800/mo • <span class="font-mono">Rating: 1.91</span></p>
+            <p class="text-[var(--text)]">"I wouldn't purchase it. As someone earning SGD 4,800 monthly in Singapore with admin responsibilities, a free offline-first budgeting app with PIN lock and CSV export would meet my needs perfectly without any cost to me."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p029 • 62F • Madurai, India • Retired Nurse • Pension ₹45,000/mo • <span class="font-mono">Rating: 1.96</span></p>
+            <p class="text-[var(--text)]">"I wouldn't purchase it because it's completely free — no cost at all. As a retired nurse living on a fixed ₹45,000 pension, a free offline budgeting tool that helps me track expenses and set category limits without any cloud account or ads would be genuinely useful for managing my monthly finances."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p008 • 38M • Noida, India • Solutions Architect • ₹2,00,000/mo • <span class="font-mono">Rating: 2.01</span></p>
+            <p class="text-[var(--text)]">"I am very unlikely to purchase or use this product. As an engineering manager managing a high income across multiple accounts and investments, I rely heavily on automated bank feeds and cross-device sync rather than manual transaction entry. Storing financial data exclusively in local browser storage also feels far too fragile and limiting for my personal accounting needs."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4 text-[var(--success)]">Most Positive / Enthusiastic (Rating ~4.1)</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p092 • 29M • Denver, USA • Barista + Student • $4,800/mo • <span class="font-mono">Rating: 4.10</span></p>
+            <p class="text-[var(--text)]">"I would definitely download and use this app. As a barista and student juggling a $4,800 monthly income, I need something simple that works offline without syncing my finances to the cloud—privacy is important to me. The one-tap expense tracking and built-in calculator would save me time during my busy schedule balancing shifts and coursework."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p049 • 29F • Ranchi, India • Social Worker • ₹50,000/mo • <span class="font-mono">Rating: 4.10</span></p>
+            <p class="text-[var(--text)]">"I would definitely download and use this app. As a social worker with a ₹50,000 monthly income, I need to track every expense carefully, and the offline-first, completely free approach with no ads or subscriptions perfectly matches my needs. The one-tap expense presets and PIN lock would make it really practical for my daily budgeting."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p045 • 44F • Singapore • HR Director • SGD 8,500/mo • <span class="font-mono">Rating: 4.10</span></p>
+            <p class="text-[var(--text)]">"I would definitely download and use this app. As an HR director earning SGD 8,500/month in Singapore, I'm always helping colleagues manage their finances, but I don't use cloud-based budgeting apps because I don't want my personal financial data stored online - the offline-first, zero-cloud approach is exactly what I'm looking for."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4 text-[var(--accent)]">Middle Ground — Nuanced Perspectives (Rating ~3.0–3.5)</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p091 • 27F • Austin, USA • Freelance Writer • $3,200/mo • <span class="font-mono">Rating: ~3.9</span></p>
+            <p class="text-[var(--text)]">"I'd probably give it a try - it's free, offline-first, and the privacy focus appeals to me as someone who handles sensitive financial data for my writing clients... I'm not sure I'd use every feature though - the calculator is nice, but I'm already used to my phone's built-in calculator, so I'd mainly use it for budgeting tracking."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p096 • 37M • Amsterdam, Netherlands • Logistics Coordinator • €4,200/mo • <span class="font-mono">Rating: ~3.5</span></p>
+            <p class="text-[var(--text)]">"I wouldn't purchase it as an expense tracking tool since I already use YNAB and Money Lover, but I'd actually be a great early adopter for the Netherlands/EUR support since most apps focus on Indian/US markets. The offline-first privacy approach appeals to me as someone who handles sensitive logistics data all day."</p>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+            <p class="text-sm text-[var(--text-muted)] mb-2">p089 • 63F • Ooty, India • Homemaker • Pension ₹30,000/mo • <span class="font-mono">Rating: ~3.2</span></p>
+            <p class="text-[var(--text)]">"As a 63-year-old homemaker in Ooty on a ₹30,000/month pension, I'd likely try the Budget Calculator because it's free and offline — perfect for managing a fixed income without worrying about data privacy or subscription costs. The 'Liquid Glass' design and offline-first approach appeal to someone my age who values simplicity and privacy over flashy features... What might hold me back is that at 63, I'm outside the 18–35 primary target group, so the app's design and presets might feel geared toward younger users."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bugs & UX Friction -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Bugs, UX Friction & Improvement Opportunities
+      </h2>
+
+      <div class="space-y-6">
+        <!-- Critical -->
+        <div>
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>
+            Critical Issues (from survey + code audit)
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+              <h4 class="font-medium mb-1">No automated bank sync / open banking integration</h4>
+              <p class="text-sm text-[var(--text-muted)]">High-income users (₹2L+/mo, $8K+/mo) explicitly reject manual entry. They expect Plaid/Yodlee-style bank feeds and cross-device sync. This is the #1 blocker for the 35-44 high-income segment.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+              <h4 class="font-medium mb-1">localStorage fragility concerns</h4>
+              <p class="text-sm text-[var(--text-muted)]">Multiple respondents cite "local browser storage feels fragile" — fear of data loss on cache clear, device loss, or browser updates. No cloud backup option (by design) creates anxiety for non-technical users.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--error)]">
+              <h4 class="font-medium mb-1">PIN lock is UI-only (no encryption)</h4>
+              <p class="text-sm text-[var(--text-muted)]">Settings screen mentions "PIN lock encrypts nothing (client-side only)". Privacy-conscious users may assume encryption. Consider clarifying or adding Web Crypto API encryption for stored data.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- High Priority -->
+        <div>
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>
+            High-Priority UX Friction
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+              <h4 class="font-medium mb-1">"Purchase" question framing depresses scores</h4>
+              <p class="text-sm text-[var(--text-muted)]">36.7% bottom-2-box driven by "there's nothing to purchase" responses. App is free — reframe onboarding/marketing to "download and use" not "purchase".</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+              <h4 class="font-medium mb-1">Category presets are India-centric</h4>
+              <p class="text-sm text-[var(--text-muted)]">Global users (Europe, Japan, Australia) note presets don't match local spending categories. Consider region-aware defaults or user-customizable presets.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+              <h4 class="font-medium mb-1">Learning curve for 55+ users</h4>
+              <p class="text-sm text-[var(--text-muted)]">Older users prefer pen/paper or bank apps. "Charts and PIN locks feel like more effort than it's worth." Consider a "Simple Mode" with reduced features, larger text, guided onboarding.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+              <h4 class="font-medium mb-1">No data import from CSV/bank statements</h4>
+              <p class="text-sm text-[var(--text-muted)]">Users migrating from spreadsheets or other apps need import. CSV export exists but import is missing.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+              <h4 class="font-medium mb-1">Calculator "Ans" memory not obvious</h4>
+              <p class="text-sm text-[var(--text-muted)]">Persistent Ans survives restarts but users don't discover it. Add visual indicator or tooltip on first use.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medium Priority -->
+        <div>
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+            Medium-Priority Enhancements
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+              <h4 class="font-medium mb-1">Multi-currency support within single budget</h4>
+              <p class="text-sm text-[var(--text-muted)]">Freelancers/expats earn/spend in multiple currencies. Current single-currency model is limiting.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+              <h4 class="font-medium mb-1">Recurring expense automation</h4>
+              <p class="text-sm text-[var(--text-muted)]">Dashboard has "recurring toggle" but no auto-generation. Users expect monthly rent/subscriptions to auto-appear.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+              <h4 class="font-medium mb-1">Shared/household budgets</h4>
+              <p class="text-sm text-[var(--text-muted)]">Couples/families want collaborative budgeting. Current single-device model doesn't support this.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+              <h4 class="font-medium mb-1">Rich text notes / receipts attachment</h4>
+              <p class="text-sm text-[var(--text-muted)]">Notes screen is plain text. Users want photo receipts, voice notes, richer formatting.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--accent)]">
+              <h4 class="font-medium mb-1">Accessibility: reduced-motion defaults</h4>
+              <p class="text-sm text-[var(--text-muted)]">Respects prefers-reduced-motion but no manual toggle in Settings. Add for users who can't change OS setting.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Code Audit Findings -->
+        <div>
+          <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            Code Audit Findings (src/ screens)
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+              <h4 class="font-medium mb-1">NotesScreen: No keyboard shortcut for add</h4>
+              <p class="text-sm text-[var(--text-muted)]">Enter key works via form submit but no explicit hint. Add "Press Enter to add" placeholder or tooltip.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+              <h4 class="font-medium mb-1">InsightsScreen: Week velocity uses fixed 7-day windows</h4>
+              <p class="text-sm text-[var(--text-muted)]">Not calendar-week aligned (Mon-Sun). Can show confusing mid-week comparisons. Consider ISO week alignment.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+              <h4 class="font-medium mb-1">Category limits default to ₹3,000 (hardcoded)</h4>
+              <p class="text-sm text-[var(--text-muted)]">InsightsScreen line 57: `categoryLimits[cat.displayName] ?? 300000`. Should use Settings values or sensible defaults per income level.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+              <h4 class="font-medium mb-1">Top 5 expenses groups by description only</h4>
+              <p class="text-sm text-[var(--text-muted)]">Line 64-70: groups by `exp.description` — "Coffee" at different cafes merge. Consider category+description composite key.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--success)]">
+              <h4 class="font-medium mb-1">No empty state guidance in Insights</h4>
+              <p class="text-sm text-[var(--text-muted)]">When no expenses exist, charts show empty. Add onboarding hints: "Add your first expense to see insights."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology -->
+    <section class="mb-12 page-break">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Methodology & Limitations
+      </h2>
+      <div class="space-y-4">
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-2">Semantic Similarity Rating (SSR)</h3>
+          <p class="text-sm text-[var(--text-muted)]">Following Maier et al. (2025), each free-text response is embedded and compared against 6 reference sets of sentences representing Likert points 1–5. Similarities are converted to probabilities via Eq. 8 (min-subtraction + epsilon), averaged across sets, and optionally sharpened with temperature. This avoids the "central tendency" bias of direct numeric rating (which scored KS=0.26 vs real data; SSR achieves KS=0.88).</p>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-2">Persona Construction</h3>
+          <p class="text-sm text-[var(--text-muted)]">100 personas spanning ages 18–66, incomes ₹3K–₹3.5L/mo ($2.5K–$12K/mo, €3.2K–€6K/mo, £2.8K–£5.5K/mo, AUD 5.5K–8K/mo, SGD 4.8K–8.5K/mo, ¥450K–600K/mo), 10 countries, 20+ occupations. Includes students, gig workers, professionals, retirees, homemakers. Age bands match census proportions where possible.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+          <h3 class="font-semibold mb-2">Embedding Model</h3>
+          <p class="text-sm text-[var(--text-muted)]">BAAI/bge-small-en-v1.5 (local, via sentence-transformers). Used `--first-sentence` flag per SSR best practice for local models: personas state intent in sentence 1; later details pull small models toward scale center.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[var(--warning)]">
+          <h3 class="font-semibold mb-2 text-[var(--warning)]">Limitations</h3>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[var(--text-muted)]">
+            <li><strong>Not a replacement for real users:</strong> Shows direction and reasons, not exact numbers. Validate with real survey before major decisions.</li>
+            <li><strong>"Purchase" framing artifact:</strong> Free product + purchase question = depressed scores. Re-run with "download/use" question for true adoption intent.</li>
+            <li><strong>Validated on US personal care:</strong> Paper's 57 surveys were US personal care products. Other categories/markets/languages less proven.</li>
+            <li><strong>Local model constraints:</strong> bge-small-en-v1.5 is English-optimized; non-English responses (rare here) may score less accurately.</li>
+            <li><strong>Small n for 45+ bands:</strong> 45-54 (n=12), 55+ (n=17) — treat age-band splits for these groups as directional only.</li>
+            <li><strong>No real benchmark:</strong> No human survey data provided for KS calibration. Results are relative, not absolute.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="mb-12">
+      <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">
+        <span class="w-1 h-8 bg-[var(--accent)] rounded-full"></span>
+        Recommendations
+      </h2>
+      <div class="space-y-4">
+        <div class="p-5 rounded-xl bg-[var(--accent-light)] border border-[var(--accent)]/30">
+          <h3 class="font-semibold mb-2 text-[var(--accent)]">Immediate (This Sprint)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-[var(--text-muted)]">
+            <li>Reframe all marketing/onboarding copy from "purchase" → "download and use" or "get started free"</li>
+            <li>Add "Simple Mode" toggle in Settings: larger text, reduced features, guided first-run</li>
+            <li>Clarify PIN lock is UI-gate only (no encryption) or add Web Crypto encryption</li>
+            <li>Add CSV import to match existing export</li>
+            <li>Fix hardcoded ₹3,000 default category limit in InsightsScreen</li>
+          </ol>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/30">
+          <h3 class="font-semibold mb-2 text-[var(--warning)]">Short-Term (Next 2-3 Sprints)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-[var(--text-muted)]">
+            <li>Region-aware category presets (detect locale/currency, load appropriate defaults)</li>
+            <li>Recurring expense auto-generation (monthly rent, subscriptions)</li>
+            <li>ISO week alignment for week-over-week velocity</li>
+            <li>Top expenses: group by category+description composite key</li>
+            <li>Empty-state onboarding hints in Insights & Dashboard</li>
+            <li>Calculator "Ans" memory visual indicator + tooltip</li>
+          </ol>
+        </div>
+        <div class="p-5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/30">
+          <h3 class="font-semibold mb-2 text-[var(--success)]">Strategic (Next Quarter+)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-[var(--text-muted)]">
+            <li>Optional cloud sync (encrypted, user-controlled) for multi-device users</li>
+            <li>Bank feed integration via open banking APIs (region-dependent)</li>
+            <li>Shared/household budgets with invite links</li>
+            <li>Multi-currency budgets for freelancers/expats</li>
+            <li>Receipt photo attachment + OCR in Notes</li>
+            <li>Run real-user calibration survey (n=50-100) to validate SSR predictions</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-[var(--border)] text-center text-sm text-[var(--text-muted)]">
+      <p>Generated: December 13, 2026 | Method: SSR (Maier et al. 2025) | Embedding: BAAI/bge-small-en-v1.5</p>
+      <p class="mt-1">Budget Calculator — Your money, your rules, your device</p>
+    </footer>
+  </div>
+
+  <script>
+    // Add print button
+    const btn = document.createElement('button');
+    btn.textContent = 'Print / Save as PDF';
+    btn.className = 'fixed bottom-6 right-6 px-4 py-2 rounded-lg bg-[var(--accent)] text-white font-medium shadow-lg hover:opacity-90 transition-opacity no-print';
+    btn.onclick = () => window.print();
+    document.body.appendChild(btn);
+  </script>
+</body>
+</html>

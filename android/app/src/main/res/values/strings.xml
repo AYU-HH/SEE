@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Budget Calculator</string>
+    <string name="title_activity_main">Budget Calculator</string>
+    <string name="package_name">com.ayuhh.budgetcalculator</string>
+    <string name="custom_url_scheme">com.ayuhh.budgetcalculator</string>
+</resources>

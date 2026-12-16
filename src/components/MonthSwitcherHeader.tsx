@@ -21,7 +21,7 @@ export function MonthSwitcherHeader({
           onClick={onPrevMonth}
           aria-label="Previous Month"
           data-testid="prev_month_btn"
-          className="apple-press p-2.5 rounded-xl hover:bg-slate-500/10 text-[var(--text-primary)]"
+          className="press-scale p-2.5 rounded-xl hover:bg-slate-500/10 text-[var(--text-primary)]"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -38,7 +38,7 @@ export function MonthSwitcherHeader({
           onClick={onNextMonth}
           aria-label="Next Month"
           data-testid="next_month_btn"
-          className="apple-press p-2.5 rounded-xl hover:bg-slate-500/10 text-[var(--text-primary)]"
+          className="press-scale p-2.5 rounded-xl hover:bg-slate-500/10 text-[var(--text-primary)]"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

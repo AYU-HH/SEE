@@ -204,7 +204,7 @@ export function CategoryPieChart({ expenses, currencySymbol }: CategoryPieChartP
                         }
                       : undefined
                   }
-                  className={`apple-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] border ${
+                  className={`press-scale inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] border ${
                     !isSelected
                       ? 'bg-[var(--bg-surface-muted)] border-[var(--border-glass)]'
                       : ''

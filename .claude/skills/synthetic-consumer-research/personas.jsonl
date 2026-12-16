@@ -1,0 +1,100 @@
+{"id": "p001", "age": 22, "age_band": "18-24", "gender": "female", "income": "student stipend ₹15,000/month", "region": "Mumbai, India", "occupation": "college student"}
+{"id": "p002", "age": 24, "age_band": "18-24", "gender": "male", "income": "₹25,000/month internship", "region": "Bangalore, India", "occupation": "software engineering intern"}
+{"id": "p003", "age": 26, "age_band": "25-34", "gender": "female", "income": "₹45,000/month", "region": "Delhi, India", "occupation": "junior UX designer"}
+{"id": "p004", "age": 28, "age_band": "25-34", "gender": "male", "income": "₹60,000/month", "region": "Pune, India", "occupation": "backend developer"}
+{"id": "p005", "age": 30, "age_band": "25-34", "gender": "female", "income": "₹80,000/month", "region": "Hyderabad, India", "occupation": "product manager"}
+{"id": "p006", "age": 32, "age_band": "25-34", "gender": "male", "income": "₹1,20,000/month", "region": "Chennai, India", "occupation": "senior data scientist"}
+{"id": "p007", "age": 35, "age_band": "35-44", "gender": "female", "income": "₹1,50,000/month", "region": "Gurgaon, India", "occupation": "engineering manager"}
+{"id": "p008", "age": 38, "age_band": "35-44", "gender": "male", "income": "₹2,00,000/month", "region": "Noida, India", "occupation": "solutions architect"}
+{"id": "p009", "age": 42, "age_band": "35-44", "gender": "female", "income": "₹1,80,000/month", "region": "Kolkata, India", "occupation": "finance director"}
+{"id": "p010", "age": 45, "age_band": "35-44", "gender": "male", "income": "₹3,00,000/month", "region": "Ahmedabad, India", "occupation": "VP engineering"}
+{"id": "p011", "age": 19, "age_band": "18-24", "gender": "female", "income": "pocket money ₹5,000/month", "region": "Jaipur, India", "occupation": "undergraduate student"}
+{"id": "p012", "age": 21, "age_band": "18-24", "gender": "male", "income": "part-time ₹12,000/month", "region": "Lucknow, India", "occupation": "freelance content writer"}
+{"id": "p013", "age": 23, "age_band": "18-24", "gender": "female", "income": "₹20,000/month fellowship", "region": "Kochi, India", "occupation": "research fellow"}
+{"id": "p014", "age": 25, "age_band": "25-34", "gender": "male", "income": "₹35,000/month", "region": "Indore, India", "occupation": "marketing associate"}
+{"id": "p015", "age": 27, "age_band": "25-34", "gender": "female", "income": "₹55,000/month", "region": "Bhubaneswar, India", "occupation": "civil engineer"}
+{"id": "p016", "age": 29, "age_band": "25-34", "gender": "male", "income": "₹70,000/month", "region": "Coimbatore, India", "occupation": "QA engineer"}
+{"id": "p017", "age": 31, "age_band": "25-34", "gender": "female", "income": "₹95,000/month", "region": "Nagpur, India", "occupation": "HR business partner"}
+{"id": "p018", "age": 33, "age_band": "25-34", "gender": "male", "income": "₹1,10,000/month", "region": "Visakhapatnam, India", "occupation": "devops engineer"}
+{"id": "p019", "age": 34, "age_band": "25-34", "gender": "female", "income": "₹1,00,000/month", "region": "Surat, India", "occupation": "chartered accountant"}
+{"id": "p020", "age": 36, "age_band": "35-44", "gender": "male", "income": "₹2,20,000/month", "region": "Vadodara, India", "occupation": "technical lead"}
+{"id": "p021", "age": 39, "age_band": "35-44", "gender": "female", "income": "₹1,60,000/month", "region": "Thane, India", "occupation": "school teacher"}
+{"id": "p022", "age": 40, "age_band": "35-44", "gender": "male", "income": "₹2,50,000/month", "region": "Navi Mumbai, India", "occupation": "investment banker"}
+{"id": "p023", "age": 44, "age_band": "35-44", "gender": "female", "income": "₹1,90,000/month", "region": "Faridabad, India", "occupation": "government officer"}
+{"id": "p024", "age": 48, "age_band": "45-54", "gender": "male", "income": "₹3,50,000/month", "region": "Ghaziabad, India", "occupation": "senior consultant"}
+{"id": "p025", "age": 50, "age_band": "45-54", "gender": "female", "income": "₹2,80,000/month", "region": "Ludhiana, India", "occupation": "doctor"}
+{"id": "p026", "age": 52, "age_band": "45-54", "gender": "male", "income": "₹4,00,000/month", "region": "Agra, India", "occupation": "business owner"}
+{"id": "p027", "age": 55, "age_band": "55+", "gender": "female", "income": "pension ₹60,000/month", "region": "Nashik, India", "occupation": "retired professor"}
+{"id": "p028", "age": 58, "age_band": "55+", "gender": "male", "income": "pension ₹80,000/month", "region": "Rajkot, India", "occupation": "retired banker"}
+{"id": "p029", "age": 62, "age_band": "55+", "gender": "female", "income": "pension ₹45,000/month", "region": "Madurai, India", "occupation": "retired nurse"}
+{"id": "p030", "age": 65, "age_band": "55+", "gender": "male", "income": "pension ₹55,000/month", "region": "Jodhpur, India", "occupation": "retired engineer"}
+{"id": "p031", "age": 23, "age_band": "18-24", "gender": "female", "income": "$2,500/month", "region": "New York, USA", "occupation": "junior analyst"}
+{"id": "p032", "age": 26, "age_band": "25-34", "gender": "male", "income": "$5,000/month", "region": "San Francisco, USA", "occupation": "software engineer"}
+{"id": "p033", "age": 29, "age_band": "25-34", "gender": "female", "income": "$7,500/month", "region": "London, UK", "occupation": "marketing manager"}
+{"id": "p034", "age": 31, "age_band": "25-34", "gender": "male", "income": "€4,500/month", "region": "Berlin, Germany", "occupation": "data analyst"}
+{"id": "p035", "age": 28, "age_band": "25-34", "gender": "female", "income": "£3,800/month", "region": "Manchester, UK", "occupation": "nurse"}
+{"id": "p036", "age": 34, "age_band": "25-34", "gender": "male", "income": "$8,000/month", "region": "Toronto, Canada", "occupation": "product designer"}
+{"id": "p037", "age": 30, "age_band": "25-34", "gender": "female", "income": "AUD 6,500/month", "region": "Sydney, Australia", "occupation": "teacher"}
+{"id": "p038", "age": 27, "age_band": "25-34", "gender": "male", "income": "SGD 5,000/month", "region": "Singapore", "occupation": "financial advisor"}
+{"id": "p039", "age": 33, "age_band": "25-34", "gender": "female", "income": "¥600,000/month", "region": "Tokyo, Japan", "occupation": "office administrator"}
+{"id": "p040", "age": 35, "age_band": "35-44", "gender": "male", "income": "$12,000/month", "region": "Seattle, USA", "occupation": "engineering manager"}
+{"id": "p041", "age": 38, "age_band": "35-44", "gender": "female", "income": "€6,000/month", "region": "Munich, Germany", "occupation": "architect"}
+{"id": "p042", "age": 40, "age_band": "35-44", "gender": "male", "income": "£5,500/month", "region": "Edinburgh, UK", "occupation": "university lecturer"}
+{"id": "p043", "age": 42, "age_band": "35-44", "gender": "female", "income": "$9,500/month", "region": "Vancouver, Canada", "occupation": "physiotherapist"}
+{"id": "p044", "age": 39, "age_band": "35-44", "gender": "male", "income": "AUD 8,000/month", "region": "Melbourne, Australia", "occupation": "construction manager"}
+{"id": "p045", "age": 44, "age_band": "35-44", "gender": "female", "income": "SGD 8,500/month", "region": "Singapore", "occupation": "HR director"}
+{"id": "p046", "age": 25, "age_band": "25-34", "gender": "male", "income": "₹28,000/month", "region": "Patna, India", "occupation": "government exam aspirant"}
+{"id": "p047", "age": 22, "age_band": "18-24", "gender": "female", "income": "₹10,000/month tuition", "region": "Kanpur, India", "occupation": "private tutor"}
+{"id": "p048", "age": 26, "age_band": "25-34", "gender": "male", "income": "₹40,000/month", "region": "Varanasi, India", "occupation": "journalist"}
+{"id": "p049", "age": 29, "age_band": "25-34", "gender": "female", "income": "₹50,000/month", "region": "Ranchi, India", "occupation": "social worker"}
+{"id": "p050", "age": 32, "age_band": "25-34", "gender": "male", "income": "₹85,000/month", "region": "Guwahati, India", "occupation": "startup founder"}
+{"id": "p051", "age": 24, "age_band": "18-24", "gender": "female", "income": "₹18,000/month", "region": "Dehradun, India", "occupation": "graphic design intern"}
+{"id": "p052", "age": 27, "age_band": "25-34", "gender": "male", "income": "₹48,000/month", "region": "Shimla, India", "occupation": "hotel manager"}
+{"id": "p053", "age": 30, "age_band": "25-34", "gender": "female", "income": "₹75,000/month", "region": "Amritsar, India", "occupation": "dentist"}
+{"id": "p054", "age": 33, "age_band": "25-34", "gender": "male", "income": "₹1,05,000/month", "region": "Jalandhar, India", "occupation": "export manager"}
+{"id": "p055", "age": 36, "age_band": "35-44", "gender": "female", "income": "₹1,40,000/month", "region": "Udaipur, India", "occupation": "hotel owner"}
+{"id": "p056", "age": 38, "age_band": "35-44", "gender": "male", "income": "₹1,75,000/month", "region": "Kota, India", "occupation": "coaching institute faculty"}
+{"id": "p057", "age": 41, "age_band": "35-44", "gender": "female", "income": "₹2,10,000/month", "region": "Jammu, India", "occupation": "civil servant"}
+{"id": "p058", "age": 45, "age_band": "35-44", "gender": "male", "income": "₹2,60,000/month", "region": "Srinagar, India", "occupation": "apple orchard owner"}
+{"id": "p059", "age": 47, "age_band": "45-54", "gender": "female", "income": "₹2,30,000/month", "region": "Shillong, India", "occupation": "college principal"}
+{"id": "p060", "age": 50, "age_band": "45-54", "gender": "male", "income": "₹3,20,000/month", "region": "Imphal, India", "occupation": "contractor"}
+{"id": "p061", "age": 21, "age_band": "18-24", "gender": "female", "income": "₹8,000/month", "region": "Kolkata, India", "occupation": "call center agent"}
+{"id": "p062", "age": 23, "age_band": "18-24", "gender": "male", "income": "₹15,000/month", "region": "Bengaluru, India", "occupation": "delivery partner"}
+{"id": "p063", "age": 25, "age_band": "25-34", "gender": "female", "income": "₹30,000/month", "region": "Chennai, India", "occupation": "beautician"}
+{"id": "p064", "age": 28, "age_band": "25-34", "gender": "male", "income": "₹42,000/month", "region": "Hyderabad, India", "occupation": "electrician"}
+{"id": "p065", "age": 31, "age_band": "25-34", "gender": "female", "income": "₹65,000/month", "region": "Pune, India", "occupation": "yoga instructor"}
+{"id": "p066", "age": 34, "age_band": "25-34", "gender": "male", "income": "₹90,000/month", "region": "Ahmedabad, India", "occupation": "auto mechanic shop owner"}
+{"id": "p067", "age": 37, "age_band": "35-44", "gender": "female", "income": "₹1,30,000/month", "region": "Jaipur, India", "occupation": "boutique owner"}
+{"id": "p068", "age": 39, "age_band": "35-44", "gender": "male", "income": "₹1,55,000/month", "region": "Lucknow, India", "occupation": "property dealer"}
+{"id": "p069", "age": 42, "age_band": "35-44", "gender": "female", "income": "₹1,85,000/month", "region": "Bhopal, India", "occupation": "insurance agent"}
+{"id": "p070", "age": 44, "age_band": "35-44", "gender": "male", "income": "₹2,05,000/month", "region": "Indore, India", "occupation": "CA firm partner"}
+{"id": "p071", "age": 20, "age_band": "18-24", "gender": "female", "income": "₹6,000/month", "region": "Mysuru, India", "occupation": "B.Com student"}
+{"id": "p072", "age": 22, "age_band": "18-24", "gender": "male", "income": "₹12,000/month", "region": "Mangalore, India", "occupation": "B.Tech student"}
+{"id": "p073", "age": 24, "age_band": "18-24", "gender": "female", "income": "₹22,000/month", "region": "Tirupati, India", "occupation": "MBA student"}
+{"id": "p074", "age": 26, "age_band": "25-34", "gender": "male", "income": "₹38,000/month", "region": "Vijayawada, India", "occupation": "bank PO"}
+{"id": "p075", "age": 28, "age_band": "25-34", "gender": "female", "income": "₹52,000/month", "region": "Warangal, India", "occupation": "pharmacist"}
+{"id": "p076", "age": 30, "age_band": "25-34", "gender": "male", "income": "₹68,000/month", "region": "Guntur, India", "occupation": "real estate broker"}
+{"id": "p077", "age": 32, "age_band": "25-34", "gender": "female", "income": "₹88,000/month", "region": "Nellore, India", "occupation": "school principal"}
+{"id": "p078", "age": 35, "age_band": "35-44", "gender": "male", "income": "₹1,25,000/month", "region": "Kakinada, India", "occupation": "rice mill owner"}
+{"id": "p079", "age": 37, "age_band": "35-44", "gender": "female", "income": "₹1,45,000/month", "region": "Rajahmundry, India", "occupation": "textile merchant"}
+{"id": "p080", "age": 40, "age_band": "35-44", "gender": "male", "income": "₹1,70,000/month", "region": "Tirunelveli, India", "occupation": "jewellery shop owner"}
+{"id": "p081", "age": 18, "age_band": "18-24", "gender": "female", "income": "₹3,000/month pocket money", "region": "Shimla, India", "occupation": "12th grade student"}
+{"id": "p082", "age": 19, "age_band": "18-24", "gender": "male", "income": "₹5,000/month", "region": "Manali, India", "occupation": "tour guide (seasonal)"}
+{"id": "p083", "age": 20, "age_band": "18-24", "gender": "female", "income": "₹7,000/month", "region": "Dharamshala, India", "occupation": "monastery volunteer"}
+{"id": "p084", "age": 21, "age_band": "18-24", "gender": "male", "income": "₹9,000/month", "region": "Leh, India", "occupation": "guesthouse helper"}
+{"id": "p085", "age": 22, "age_band": "18-24", "gender": "female", "income": "₹11,000/month", "region": "Srinagar, India", "occupation": "handicrafts seller"}
+{"id": "p086", "age": 55, "age_band": "55+", "gender": "male", "income": "pension ₹35,000/month", "region": "Pondicherry, India", "occupation": "retired clerk"}
+{"id": "p087", "age": 58, "age_band": "55+", "gender": "female", "income": "pension ₹40,000/month", "region": "Goa, India", "occupation": "retired teacher"}
+{"id": "p088", "age": 60, "age_band": "55+", "gender": "male", "income": "pension ₹50,000/month", "region": "Kerala, India", "occupation": "retired govt employee"}
+{"id": "p089", "age": 63, "age_band": "55+", "gender": "female", "income": "pension ₹30,000/month", "region": "Ooty, India", "occupation": "homemaker"}
+{"id": "p090", "age": 66, "age_band": "55+", "gender": "male", "income": "pension ₹25,000/month", "region": "Shillong, India", "occupation": "retired driver"}
+{"id": "p091", "age": 27, "age_band": "25-34", "gender": "female", "income": "$3,200/month", "region": "Austin, USA", "occupation": "freelance writer"}
+{"id": "p092", "age": 29, "age_band": "25-34", "gender": "male", "income": "$4,800/month", "region": "Denver, USA", "occupation": "barista + student"}
+{"id": "p093", "age": 31, "age_band": "25-34", "gender": "female", "income": "€3,200/month", "region": "Paris, France", "occupation": "museum curator"}
+{"id": "p094", "age": 33, "age_band": "25-34", "gender": "male", "income": "£2,800/month", "region": "Birmingham, UK", "occupation": "warehouse supervisor"}
+{"id": "p095", "age": 35, "age_band": "35-44", "gender": "female", "income": "$6,500/month", "region": "Chicago, USA", "occupation": "nurse practitioner"}
+{"id": "p096", "age": 37, "age_band": "35-44", "gender": "male", "income": "€4,200/month", "region": "Amsterdam, Netherlands", "occupation": "logistics coordinator"}
+{"id": "p097", "age": 39, "age_band": "35-44", "gender": "female", "income": "£3,500/month", "region": "Glasgow, UK", "occupation": "social worker"}
+{"id": "p098", "age": 41, "age_band": "35-44", "gender": "male", "income": "AUD 5,500/month", "region": "Brisbane, Australia", "occupation": "electrician"}
+{"id": "p099", "age": 43, "age_band": "35-44", "gender": "female", "income": "SGD 4,800/month", "region": "Singapore", "occupation": "admin executive"}
+{"id": "p100", "age": 46, "age_band": "45-54", "gender": "male", "income": "¥450,000/month", "region": "Osaka, Japan", "occupation": "factory supervisor"}

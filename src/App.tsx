@@ -61,7 +61,7 @@ export function App() {
     <div className="min-h-screen bg-[var(--bg-backdrop)] sm:py-4">
       <div className="max-w-[430px] mx-auto min-h-screen sm:min-h-[calc(100vh-2rem)] sm:rounded-[32px] sm:border sm:border-[var(--border-glass)] sm:shadow-2xl bg-[var(--bg-frame)] flex flex-col relative overflow-x-hidden">
         {/* Top App Bar */}
-        <header className="sticky top-0 z-30 liquid-glass-strong rounded-b-[20px] px-4 py-3 flex items-center justify-between">
+        <header className="sticky top-0 z-30 pt-safe liquid-glass-strong rounded-b-[20px] px-4 py-3 flex items-center justify-between">
           <div className="w-16" />
           <h1 className="text-base font-bold tracking-tight text-[var(--text-primary)] truncate">
             Budget Calculator
@@ -72,7 +72,7 @@ export function App() {
               onClick={handleExportCsv}
               aria-label="Export CSV"
               data-testid="export_csv_top_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-blue-500/10 text-[var(--text-primary)]"
+              className="press-scale p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               <Download className="w-4 h-4" />
             </button>
@@ -81,7 +81,7 @@ export function App() {
               onClick={budget.cycleTheme}
               aria-label="Toggle theme"
               data-testid="theme_toggle_btn"
-              className="apple-press p-2 rounded-full border border-[var(--border-glass)] bg-blue-500/10 text-[var(--text-primary)]"
+              className="press-scale p-2 rounded-full border border-[var(--border-glass)] bg-[var(--accent-primary)]/10 text-[var(--text-primary)]"
             >
               {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -184,9 +184,18 @@ export function App() {
         {/* Bottom Floating Navigation Bar */}
         <nav
           aria-label="Primary Navigation"
-          className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px]"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[398px] pb-safe"
         >
-          <div className="liquid-glass-strong rounded-[26px] px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-xl">
+          <div className="liquid-glass-strong rounded-[26px] px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-xl relative">
+            {/* Animated active indicator */}
+            <div
+              className="nav-indicator"
+              style={{
+                transform: `translateX(${budget.activeTab === 'dashboard' ? 0 : budget.activeTab === 'insights' ? 1 : budget.activeTab === 'calculator' ? 2 : budget.activeTab === 'notes' ? 3 : 4}00%)`,
+                width: '20%',
+              }}
+              aria-hidden="true"
+            />
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const active = budget.activeTab === id;
               return (
@@ -195,9 +204,9 @@ export function App() {
                   type="button"
                   onClick={() => budget.setActiveTab(id)}
                   data-testid={`tab_${id}`}
-                  className={`apple-press flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all ${
+                  className={`press-scale relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all z-10 ${
                     active
-                      ? 'bg-blue-500/15 text-[var(--accent-primary)]'
+                      ? 'text-[var(--accent-primary)]'
                       : 'text-[var(--text-secondary)]'
                   }`}
                 >

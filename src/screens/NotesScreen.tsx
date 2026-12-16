@@ -32,7 +32,7 @@ export function NotesScreen({
         {/* Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <LiquidGlassBadge tintHex="#2997FF" className="w-7 h-7 rounded-full">
+            <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
               <CheckSquare className="w-3.5 h-3.5" />
             </LiquidGlassBadge>
             <h2 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -40,7 +40,7 @@ export function NotesScreen({
             </h2>
           </div>
 
-          <LiquidGlassBadge tintHex="#2997FF" className="px-2.5 py-1 text-[11px] font-bold">
+          <LiquidGlassBadge tintHex="#590907" className="px-2.5 py-1 text-[11px] font-bold">
             {completedCount}/{todos.length} DONE
           </LiquidGlassBadge>
         </div>
@@ -59,7 +59,7 @@ export function NotesScreen({
             type="submit"
             aria-label="Add task"
             data-testid="add_todo_btn"
-            className="apple-press h-[42px] px-3.5 rounded-xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0"
+            className="press-scale h-[42px] px-3.5 rounded-xl bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0"
           >
             <Plus className="w-5 h-5" />
           </button>
@@ -110,7 +110,7 @@ export function NotesScreen({
                   onClick={() => onDeleteTodo(item.id)}
                   aria-label={`Delete ${item.text}`}
                   data-testid={`delete_todo_${item.id}`}
-                  className="apple-press p-2 rounded-lg hover:bg-red-500/15 text-apple-red shrink-0"
+                  className="press-scale p-2 rounded-lg hover:bg-red-500/15 text-apple-red shrink-0"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

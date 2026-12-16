@@ -1,5 +1,5 @@
 import { Calculator, Delete, Sparkles } from 'lucide-react';
-import { LiquidGlassBadge, LiquidGlassCard } from '../components/LiquidGlass';
+import { LiquidGlassBadge, LiquidGlassCard, Tooltip } from '../components/LiquidGlass';
 
 interface CalculatorScreenProps {
   expression: string;
@@ -72,7 +72,7 @@ export function CalculatorScreen({
       <LiquidGlassCard testId="calculator_section" className="p-4 space-y-3">
         {/* Header */}
         <div className="flex items-center gap-2">
-          <LiquidGlassBadge tintHex="#2997FF" className="w-7 h-7 rounded-full">
+          <LiquidGlassBadge tintHex="#590907" className="w-7 h-7 rounded-full">
             <Calculator className="w-3.5 h-3.5" />
           </LiquidGlassBadge>
           <span className="text-[11px] font-bold tracking-widest text-[var(--accent-primary)] uppercase">
@@ -83,12 +83,12 @@ export function CalculatorScreen({
         {/* Display */}
         <div
           data-testid="calculator_screen"
-          className="h-24 rounded-2xl bg-slate-900 border border-slate-700/80 px-4 py-3 flex flex-col justify-between items-end overflow-hidden"
+          className="h-24 rounded-2xl bg-[var(--bg-surface-muted)] border border-[var(--border-glass)] px-4 py-3 flex flex-col justify-between items-end overflow-hidden"
         >
-          <p className="text-xs text-slate-400 truncate max-w-full">
+          <p className="text-xs text-[var(--text-secondary)]/80 truncate max-w-full">
             {expression || ' '}
           </p>
-          <p className="text-3xl font-bold text-white truncate max-w-full tracking-tight">
+          <p className="text-3xl font-bold text-[var(--text-primary)] truncate max-w-full tracking-tight">
             {display}
           </p>
         </div>
@@ -98,17 +98,22 @@ export function CalculatorScreen({
           {KEY_ROWS.map((row, rowIdx) => (
             <div key={rowIdx} className="grid grid-cols-4 gap-2">
               {row.map((btn) => (
-                <button
+                <Tooltip
                   key={btn.label}
-                  type="button"
-                  onClick={() => onKeyClick(btn.value)}
-                  data-testid={`calc_key_${btn.value}`}
-                  className={`apple-press h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
-                    btn.variant
-                  )}`}
+                  content={btn.label === 'Ans' ? 'Inserts the result of the last calculation. Tap again to use it in a new expression.' : ''}
+                  position="top"
                 >
-                  {btn.label}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onKeyClick(btn.value)}
+                    data-testid={`calc_key_${btn.value}`}
+                    className={`press-scale h-12 rounded-xl border text-lg font-bold flex items-center justify-center ${buttonStyle(
+                      btn.variant
+                    )}`}
+                  >
+                    {btn.label}
+                  </button>
+                </Tooltip>
               ))}
             </div>
           ))}
@@ -119,7 +124,7 @@ export function CalculatorScreen({
               type="button"
               onClick={() => onKeyClick('Back')}
               data-testid="calc_key_backspace"
-              className="col-span-2 apple-press h-12 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)] text-xs font-semibold flex items-center justify-center gap-1.5"
+              className="col-span-2 press-scale h-12 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)] text-xs font-semibold flex items-center justify-center gap-1.5"
             >
               <Delete className="w-4 h-4" />
               <span>Back</span>
@@ -129,7 +134,7 @@ export function CalculatorScreen({
               type="button"
               onClick={onUseInAmountClick}
               data-testid="calc_use_in_amount_btn"
-              className="col-span-3 apple-press h-12 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-violet-500/25"
+              className="col-span-3 press-scale h-12 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md"
             >
               <Sparkles className="w-4 h-4" />
               <span>Use in Amount</span>

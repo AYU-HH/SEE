@@ -25,15 +25,28 @@ export function InsightsScreen({
   categoryLimits,
 }: InsightsScreenProps) {
   const { thisWeekTotal, lastWeekTotal, pctChange, isHigher } = useMemo(() => {
-    const now = Date.now();
-    const oneWeek = 7 * 24 * 60 * 60 * 1000;
-    const twoWeeks = 14 * 24 * 60 * 60 * 1000;
+    const now = new Date();
+    // ISO week: Monday = 1, Sunday = 7
+    const dayOfWeek = now.getDay() === 0 ? 7 : now.getDay(); // Sunday=0 -> 7
+
+    // Start of this ISO week (Monday 00:00:00)
+    const thisWeekStart = new Date(now);
+    thisWeekStart.setDate(now.getDate() - (dayOfWeek - 1));
+    thisWeekStart.setHours(0, 0, 0, 0);
+
+    // Start of last ISO week (Monday 00:00:00)
+    const lastWeekStart = new Date(thisWeekStart);
+    lastWeekStart.setDate(thisWeekStart.getDate() - 7);
+
+    // Start of next ISO week (for exclusive upper bound)
+    const nextWeekStart = new Date(thisWeekStart);
+    nextWeekStart.setDate(thisWeekStart.getDate() + 7);
 
     const thisWk = expenses
-      .filter((e) => now - e.createdAt >= 0 && now - e.createdAt <= oneWeek)
+      .filter((e) => e.createdAt >= thisWeekStart.getTime() && e.createdAt < nextWeekStart.getTime())
       .reduce((sum, e) => sum + e.amountCents, 0);
     const lastWk = expenses
-      .filter((e) => now - e.createdAt > oneWeek && now - e.createdAt <= twoWeeks)
+      .filter((e) => e.createdAt >= lastWeekStart.getTime() && e.createdAt < thisWeekStart.getTime())
       .reduce((sum, e) => sum + e.amountCents, 0);
 
     const diff = thisWk - lastWk;
@@ -54,7 +67,7 @@ export function InsightsScreen({
 
     return EXPENSE_CATEGORIES.map((cat) => {
       const spent = spentByCat.get(cat.displayName) ?? 0;
-      const cap = categoryLimits[cat.displayName] ?? 300000;
+      const cap = categoryLimits[cat.displayName] ?? 0;
       const ratio = cap > 0 ? (spent / cap) * 100 : 0;
       return { cat, spent, cap, ratio };
     }).filter((row) => row.spent > 0 || row.cap > 0);
@@ -84,21 +97,66 @@ export function InsightsScreen({
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[10px] font-bold tracking-wider text-[var(--text-secondary)] uppercase">
-              THIS WEEK VS LAST WEEK
+              THIS WEEK (MON–SUN) VS LAST WEEK (MON–SUN)
             </p>
             <div className="flex items-baseline gap-2 mt-1 flex-wrap">
-              <span className="text-lg font-extrabold text-[var(--text-primary)]">
-                {formatCents(thisWeekTotal, currencySymbol)}
-              </span>
-              <span className="text-xs text-[var(--text-secondary)]">
-                vs {formatCents(lastWeekTotal, currencySymbol)}
-              </span>
+              {thisWeekTotal >= lastWeekTotal ? (
+                <>
+                  <span
+                    className="text-xl font-extrabold tabular-nums"
+                    style={{
+                      color: 'var(--accent-primary)',
+                    }}
+                  >
+                    {formatCents(thisWeekTotal, currencySymbol)}
+                  </span>
+                  <span
+                    style={{ lineHeight: 1, color: 'var(--status-negative)' }}
+                  >
+                    ▲
+                  </span>
+                  <span
+                    className="text-xs tabular-nums"
+                    style={{
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {formatCents(lastWeekTotal, currencySymbol)}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span
+                    className="text-xs tabular-nums"
+                    style={{
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {formatCents(thisWeekTotal, currencySymbol)}
+                  </span>
+                  <span
+                    style={{ lineHeight: 1, color: 'var(--status-positive)' }}
+                  >
+                    ▼
+                  </span>
+                  <span
+                    className="text-xl font-extrabold tabular-nums"
+                    style={{
+                      color: 'var(--accent-primary)',
+                    }}
+                  >
+                    {formatCents(lastWeekTotal, currencySymbol)}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 ${
-              isHigher ? 'bg-red-500/15 text-apple-red' : 'bg-emerald-500/15 text-apple-green'
+              isHigher
+                ? 'bg-[var(--status-negative-bg)] text-[var(--status-negative)]'
+                : 'bg-[var(--status-positive-bg)] text-[var(--status-positive)]'
             }`}
           >
             {isHigher ? (
@@ -126,7 +184,8 @@ export function InsightsScreen({
           {categoryLimitRows.map(({ cat, spent, cap, ratio }) => {
             const isOver = spent > cap;
             const isNear = !isOver && ratio >= 80;
-            const barColor = isOver ? '#FF3B30' : isNear ? '#F59E0B' : cat.color;
+            const barColor = isOver ? 'var(--status-negative)' : isNear ? 'var(--status-warning)' : cat.color;
+            const textColor = isOver ? 'var(--status-negative)' : 'var(--text-secondary)';
 
             return (
               <div key={cat.id} className="space-y-1">
@@ -135,14 +194,13 @@ export function InsightsScreen({
                     {cat.icon} {cat.displayName}
                   </span>
                   <span
-                    className={`font-bold whitespace-nowrap ${
-                      isOver ? 'text-apple-red' : 'text-[var(--text-secondary)]'
-                    }`}
+                    className={`font-bold whitespace-nowrap`}
+                    style={{ color: textColor }}
                   >
                     {formatCents(spent, currencySymbol)} / {formatCents(cap, currencySymbol)}
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
                   <div
                     className="h-full rounded-full progress-bar-fill"
                     style={{
@@ -160,7 +218,7 @@ export function InsightsScreen({
       {/* Top 5 Expenses */}
       <LiquidGlassCard testId="top_expenses_card" className="p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <LiquidGlassBadge tintHex="#590907" className="w-6 h-6 rounded-full">
+          <LiquidGlassBadge tintHex="var(--accent-primary)" className="w-6 h-6 rounded-full">
             <Award className="w-3.5 h-3.5" />
           </LiquidGlassBadge>
           <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -177,7 +235,7 @@ export function InsightsScreen({
               return (
                 <div key={item.description} className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <LiquidGlassBadge tintHex="#590907" className="w-6 h-6 rounded-full text-[11px] font-bold shrink-0">
+                    <LiquidGlassBadge tintHex="var(--accent-primary)" className="w-6 h-6 rounded-full text-[11px] font-bold shrink-0">
                       {idx + 1}
                     </LiquidGlassBadge>
                     <span className="text-xs font-semibold text-[var(--text-primary)] truncate">

@@ -2,7 +2,10 @@ import type { Expense } from '../types/budget';
 import { centsToDecimalString } from './currency';
 
 function escapeCsvField(field: string): string {
-  return field.replace(/"/g, '""');
+  if (!field) return '""';
+  const hasSpecialChars = field.includes(',') || field.includes('"') || field.includes('\n') || field.includes('\r');
+  const escaped = field.replace(/"/g, '""');
+  return hasSpecialChars ? `"${escaped}"` : escaped;
 }
 
 function formatIsoDateTime(timestamp: number): string {
@@ -16,17 +19,15 @@ export function generateCsvContent(expenses: Expense[], currencyCode = 'INR'): s
   const rows = expenses.map((expense) => {
     const dateStr = formatIsoDateTime(expense.createdAt);
     const amountFormatted = centsToDecimalString(expense.amountCents);
-    const escapedDesc = escapeCsvField(expense.description);
-    const escapedNote = escapeCsvField(expense.note);
 
     return [
-      `"${escapeCsvField(expense.id)}"`,
-      expense.monthYear,
-      `"${dateStr}"`,
-      `"${escapedDesc}"`,
-      `"${escapeCsvField(expense.category)}"`,
+      escapeCsvField(expense.id),
+      escapeCsvField(expense.monthYear),
+      escapeCsvField(dateStr),
+      escapeCsvField(expense.description),
+      escapeCsvField(expense.category),
       amountFormatted,
-      `"${escapedNote}"`,
+      escapeCsvField(expense.note),
       expense.isRecurring ? 'true' : 'false',
     ].join(',');
   });

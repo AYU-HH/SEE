@@ -175,7 +175,7 @@ export function ExpensesListSection({
             All
           </button>
           {displayCategories.map((cat) => {
-            const isSelected = selectedCategoryFilter === cat.displayName;
+            const isSelected = selectedCategoryFilter?.toLowerCase() === cat.displayName.toLowerCase();
             return (
               <button
                 key={cat.id}
@@ -226,7 +226,7 @@ export function ExpensesListSection({
             >
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pt-1">
                 {EXPENSE_CATEGORIES.slice(INITIAL_CATEGORY_PILLS).map((cat) => {
-                  const isSelected = selectedCategoryFilter === cat.displayName;
+                  const isSelected = selectedCategoryFilter?.toLowerCase() === cat.displayName.toLowerCase();
                   return (
                     <button
                       key={cat.id}

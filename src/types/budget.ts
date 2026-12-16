@@ -182,7 +182,7 @@ export const SORT_OPTION_LABELS: Record<SortOption, string> = {
 
 export type ThemeMode = 'LIGHT' | 'DARK' | 'MIDNIGHT';
 
-export type AppTab = 'dashboard' | 'insights' | 'calculator' | 'notes' | 'settings';
+export type AppTab = 'dashboard' | 'insights' | 'exporter' | 'notes' | 'settings';
 
 export type PaceStatus = 'UNDER_PACING' | 'ON_TRACK' | 'WARNING_PACE' | 'DANGER_PACE';
 
@@ -201,6 +201,7 @@ export interface BudgetHealth {
 export interface MonthlyBudget {
   monthYear: string; // "YYYY-MM"
   monthlyIncomeCents: number;
+  rolloverCents: number;
   createdAt: number;
 }
 
@@ -214,6 +215,7 @@ export interface Expense {
   note: string;
   isRecurring: boolean;
   createdAt: number;
+  templateId?: string; // For tracking recurring expense templates
 }
 
 export interface CommonPreset {

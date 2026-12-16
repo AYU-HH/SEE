@@ -33,11 +33,13 @@ export function createInitialBudgetStoreState(): BudgetStoreState {
       {
         monthYear: currentMonth,
         monthlyIncomeCents: DEFAULT_MONTHLY_INCOME_CENTS,
+        rolloverCents: 0,
         createdAt: now,
       },
       {
         monthYear: prevMonth,
         monthlyIncomeCents: DEFAULT_MONTHLY_INCOME_CENTS,
+        rolloverCents: 0,
         createdAt: prevMonthTs,
       },
     ],

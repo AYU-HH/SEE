@@ -14,7 +14,6 @@ import {
   Sparkles,
   Sun,
   Upload,
-  UploadCloud,
 } from 'lucide-react';
 import { LiquidGlassCard, ModalDialog, Tooltip } from '../components/LiquidGlass';
 import {
@@ -36,7 +35,6 @@ interface SettingsScreenProps {
   onUpdateCategoryLimit: (category: string, capCents: number) => void;
   onSetAppLock: (enabled: boolean, pin: string) => void;
   onLockNow: () => void;
-  onExportCsv: () => void;
   onExportBackupJson: () => string;
   onRestoreBackupJson: (json: string) => { ok: true; count: number } | { ok: false; error: string };
   onShowToast: (msg: string) => void;
@@ -51,7 +49,6 @@ export function SettingsScreen({
   onUpdateCategoryLimit,
   onSetAppLock,
   onLockNow,
-  onExportCsv,
   onExportBackupJson,
   onRestoreBackupJson,
   onShowToast,
@@ -70,13 +67,10 @@ export function SettingsScreen({
   const [restoreText, setRestoreText] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [showCsvImportModal, setShowCsvImportModal] = useState(false);
-  const csvFileInputRef = useRef<HTMLInputElement | null>(null);
-
   const themeOptions: { mode: ThemeMode; label: string; icon: React.ReactNode }[] = [
-    { mode: 'LIGHT', label: 'Apple Light', icon: <Sun className="w-4 h-4" /> },
-    { mode: 'DARK', label: 'Apple Dark', icon: <Moon className="w-4 h-4" /> },
-    { mode: 'MIDNIGHT', label: 'Midnight OLED', icon: <Sparkles className="w-4 h-4" /> },
+    { mode: 'LIGHT', label: 'Warm Editorial', icon: <Sun className="w-4 h-4" /> },
+    { mode: 'DARK', label: 'Royal Velvet', icon: <Moon className="w-4 h-4" /> },
+    { mode: 'MIDNIGHT', label: 'Cyber Midnight', icon: <Sparkles className="w-4 h-4" /> },
   ];
 
   const handleSavePin = (e: React.FormEvent) => {
@@ -126,39 +120,6 @@ export function SettingsScreen({
     } else {
       onShowToast(res.error);
     }
-  };
-
-  const handleCsvFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const text = await readFileAsText(file);
-      // Parse CSV and import expenses
-      const lines = text.trim().split('\n');
-      if (lines.length < 2) {
-        onShowToast('CSV file appears empty or invalid');
-        return;
-      }
-      const headers = lines[0].split(',').map(h => h.replace(/"/g, '').trim());
-      const requiredHeaders = ['Description', 'Category', 'Amount (INR)'];
-      const hasRequired = requiredHeaders.every(h => headers.some(hh => hh.includes(h)));
-      if (!hasRequired) {
-        onShowToast('CSV missing required columns (Description, Category, Amount)');
-        return;
-      }
-      
-      // For now, just show success - actual import logic would go here
-      onShowToast(`CSV file loaded (${lines.length - 1} rows). Import feature coming soon.`);
-      setShowCsvImportModal(false);
-      csvFileInputRef.current!.value = '';
-    } catch (err) {
-      onShowToast('Failed to read CSV file');
-      console.error(err);
-    }
-  };
-
-  const openCsvImport = () => {
-    setShowCsvImportModal(true);
   };
 
   return (
@@ -374,22 +335,12 @@ export function SettingsScreen({
 
         <button
           type="button"
-          onClick={onExportCsv}
-          data-testid="settings_export_csv_btn"
+          onClick={() => window.dispatchEvent(new CustomEvent('navigate', { detail: 'exporter' }))}
+          data-testid="settings_open_exporter_btn"
           className="press-scale w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
         >
           <FileSpreadsheet className="w-4 h-4 text-[var(--accent-primary)]" />
-          <span>Export Current Month Expenses (.csv)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={openCsvImport}
-          data-testid="settings_import_csv_btn"
-          className="press-scale w-full py-2.5 px-3 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-surface-muted)] text-xs font-bold text-[var(--text-primary)] flex items-center justify-center gap-2"
-        >
-          <UploadCloud className="w-4 h-4 text-[var(--accent-primary)]" />
-          <span>Import Expenses from CSV</span>
+          <span>Open CSV Exporter</span>
         </button>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -598,42 +549,6 @@ export function SettingsScreen({
               className="press-scale px-4 py-2 rounded-xl text-xs font-bold bg-[var(--accent-primary)] text-white"
             >
               Restore
-            </button>
-          </div>
-        </div>
-      </ModalDialog>
-
-      {/* Import CSV Modal */}
-      <ModalDialog
-        open={showCsvImportModal}
-        title="Import Expenses from CSV"
-        onClose={() => setShowCsvImportModal(false)}
-      >
-        <div className="space-y-3">
-          <input
-            ref={csvFileInputRef}
-            type="file"
-            accept=".csv,text/csv"
-            onChange={handleCsvFileSelect}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => csvFileInputRef.current?.click()}
-            className="press-scale w-full py-2 px-3 rounded-xl border border-dashed border-[var(--border-glass)] text-xs font-semibold text-[var(--accent-primary)]"
-          >
-            Choose .csv file
-          </button>
-          <p className="text-xs text-[var(--text-secondary)]">
-            CSV should have columns: Description, Category, Amount (INR), Date (optional), Note (optional)
-          </p>
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setShowCsvImportModal(false)}
-              className="press-scale px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border-glass)] text-[var(--text-secondary)]"
-            >
-              Cancel
             </button>
           </div>
         </div>

@@ -68,9 +68,6 @@ export function CategoryPieChart({ expenses, currencySymbol }: CategoryPieChartP
             <h3 className="text-xs font-bold tracking-wider text-[var(--text-secondary)] uppercase truncate">
               EXPENSES BY CATEGORY
             </h3>
-            <p className="text-[11px] text-[var(--text-secondary)] truncate">
-              Interactive spending distribution
-            </p>
           </div>
         </div>
 

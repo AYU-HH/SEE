@@ -1,7 +1,7 @@
 /**
- * Platform-agnostic file reader for CSV import.
- * On web: uses FileReader API
- * On Capacitor Android: uses @capacitor/filesystem
+ * Platform-agnostic file reader for CSV import/export.
+ * On web: uses FileReader API + blob download
+ * On Capacitor Android/iOS: uses @capacitor/filesystem (Cache dir) + @capacitor/share
  */
 
 import { Directory, Encoding } from '@capacitor/filesystem';
@@ -30,12 +30,12 @@ export async function readFileAsText(file: File): Promise<string> {
     });
   }
 
-  // Capacitor (Android/iOS): use Filesystem plugin
+  // Capacitor (Android/iOS): use Filesystem plugin with Cache directory
   try {
     const { Filesystem } = await import('@capacitor/filesystem');
     const result = await Filesystem.readFile({
       path: file.name,
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       encoding: Encoding.UTF8,
     });
     return result.data as string;
@@ -62,17 +62,17 @@ export async function readFileFromPath(filePath: string): Promise<string> {
   const { Filesystem } = await import('@capacitor/filesystem');
   const result = await Filesystem.readFile({
     path: filePath,
-    directory: Directory.Documents,
+    directory: Directory.Cache,
     encoding: Encoding.UTF8,
   });
   return result.data as string;
 }
 
 /**
- * Write CSV export to file on Android (Downloads folder).
+ * Write CSV export to file on Android (Cache directory + Share).
  * On web, falls back to downloadTextFile from csvExporter.
  */
-export async function writeFileToDownloads(
+export async function writeFileToCacheAndShare(
   fileName: string,
   content: string,
   mimeType = 'text/csv'
@@ -88,18 +88,18 @@ export async function writeFileToDownloads(
     const { Filesystem } = await import('@capacitor/filesystem');
     const { Share } = await import('@capacitor/share');
 
-    // Write to Documents first, then share to Downloads
+    // Write to Cache directory
     await Filesystem.writeFile({
       path: fileName,
       data: content,
-      directory: Directory.Documents,
+      directory: Directory.Cache,
       encoding: Encoding.UTF8,
       recursive: true,
     });
 
     const fileUri = await Filesystem.getUri({
       path: fileName,
-      directory: Directory.Documents,
+      directory: Directory.Cache,
     });
 
     await Share.share({

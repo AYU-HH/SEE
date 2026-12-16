@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createInitialBudgetStoreState, DEFAULT_MONTHLY_INCOME_CENTS } from '../data/defaultData';
 import {
   type AppSettings,
@@ -80,6 +80,8 @@ export interface SnackbarState {
 export function useBudgetStore() {
   const [store, setStore] = useState<BudgetStoreState>(loadStoreState);
   const [initializedMonths, setInitializedMonths] = useState<Set<string>>(loadInitializedMonths);
+  // Mutex to prevent concurrent initialization of the same month
+  const initializingMonthsRef = useRef<Set<string>>(new Set());
 
   // Navigation & UI state
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
@@ -131,10 +133,9 @@ export function useBudgetStore() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute(
-        'content',
-        mode === 'LIGHT' ? '#F6F8FC' : mode === 'MIDNIGHT' ? '#000000' : '#0F121C'
-      );
+      const style = getComputedStyle(document.documentElement);
+      const themeColor = style.getPropertyValue('--status-bar-bg').trim();
+      metaTheme.setAttribute('content', themeColor);
     }
     // Update Capacitor StatusBar to match theme
     const updateStatusBar = async () => {
@@ -159,71 +160,85 @@ export function useBudgetStore() {
   // Ensure budget record exists and recurring expenses materialize once when visiting a month
   const ensureMonthInitialized = useCallback(
     (targetMonth: string) => {
+      // Synchronous, idempotent check to prevent race on rapid navigation
       if (initializedMonths.has(targetMonth)) return;
+      // Mutex guard for concurrent initialization of same month
+      if (initializingMonthsRef.current.has(targetMonth)) return;
+      initializingMonthsRef.current.add(targetMonth);
 
-      setStore((prev) => {
-        const hasBudget = prev.budgets.some((b) => b.monthYear === targetMonth);
-        let nextBudgets = prev.budgets;
+      try {
+        setStore((prev) => {
+          const hasBudget = prev.budgets.some((b) => b.monthYear === targetMonth);
+          let nextBudgets = prev.budgets;
+          let rolloverToApply = 0;
 
-        if (!hasBudget) {
-          let startingIncome = DEFAULT_MONTHLY_INCOME_CENTS;
-          if (prev.settings.rolloverEnabled) {
-            const prevMonth = shiftMonthYear(targetMonth, -1);
-            const prevBudget = prev.budgets.find((b) => b.monthYear === prevMonth);
-            if (prevBudget) {
-              const prevSpent = prev.expenses
-                .filter((e) => e.monthYear === prevMonth)
-                .reduce((acc, e) => acc + e.amountCents, 0);
-              const surplus = Math.max(0, prevBudget.monthlyIncomeCents - prevSpent);
-              startingIncome += surplus;
+          if (!hasBudget) {
+            let startingIncome = DEFAULT_MONTHLY_INCOME_CENTS;
+            if (prev.settings.rolloverEnabled) {
+              const prevMonth = shiftMonthYear(targetMonth, -1);
+              const prevBudget = prev.budgets.find((b) => b.monthYear === prevMonth);
+              if (prevBudget) {
+                const prevSpent = prev.expenses
+                  .filter((e) => e.monthYear === prevMonth)
+                  .reduce((acc, e) => acc + e.amountCents, 0);
+                rolloverToApply = prevBudget.monthlyIncomeCents - prevSpent;
+                startingIncome += rolloverToApply;
+              }
+            }
+            nextBudgets = [
+              ...prev.budgets,
+              {
+                monthYear: targetMonth,
+                monthlyIncomeCents: startingIncome,
+                rolloverCents: prev.settings.rolloverEnabled ? rolloverToApply : 0,
+                createdAt: Date.now(),
+              },
+            ];
+          }
+
+          // Materialize unique recurring expenses from prior entries
+          // Track by templateId to avoid re-materializing on revisit
+          const existingRecurringIds = new Set(
+            prev.expenses
+              .filter((e) => e.monthYear === targetMonth && e.isRecurring)
+              .map((e) => e.templateId ?? e.id)
+          );
+
+          const recurringTemplates = new Map<string, Expense>();
+          for (const exp of prev.expenses) {
+            if (exp.isRecurring) {
+              // Use templateId if available, fallback to original expense's ID for backward compat
+              const key = exp.templateId ?? exp.id;
+              if (!recurringTemplates.has(key)) {
+                recurringTemplates.set(key, exp);
+              }
             }
           }
-          nextBudgets = [
-            ...prev.budgets,
-            {
-              monthYear: targetMonth,
-              monthlyIncomeCents: startingIncome,
-              createdAt: Date.now(),
-            },
-          ];
-        }
 
-        // Materialize unique recurring expenses from prior entries
-        const existingDescs = new Set(
-          prev.expenses
-            .filter((e) => e.monthYear === targetMonth)
-            .map((e) => e.description.trim().toLowerCase())
-        );
-
-        const recurringTemplates = new Map<string, Expense>();
-        for (const exp of prev.expenses) {
-          if (exp.isRecurring) {
-            const key = exp.description.trim().toLowerCase();
-            if (!recurringTemplates.has(key)) {
-              recurringTemplates.set(key, exp);
+          const newMaterialized: Expense[] = [];
+          recurringTemplates.forEach((tmpl) => {
+            const templateKey = tmpl.templateId ?? tmpl.id;
+            if (!existingRecurringIds.has(templateKey)) {
+              newMaterialized.push({
+                ...tmpl,
+                id: generateId('exp_rec'),
+                templateId: templateKey,
+                monthYear: targetMonth,
+                isRecurring: true,
+                createdAt: Date.now(),
+              });
             }
-          }
-        }
+          });
 
-        const newMaterialized: Expense[] = [];
-        recurringTemplates.forEach((tmpl, key) => {
-          if (!existingDescs.has(key)) {
-            newMaterialized.push({
-              ...tmpl,
-              id: generateId('exp_rec'),
-              monthYear: targetMonth,
-              isRecurring: true,
-              createdAt: Date.now(),
-            });
-          }
+          return {
+            ...prev,
+            budgets: nextBudgets,
+            expenses: newMaterialized.length > 0 ? [...newMaterialized, ...prev.expenses] : prev.expenses,
+          };
         });
-
-        return {
-          ...prev,
-          budgets: nextBudgets,
-          expenses: newMaterialized.length > 0 ? [...newMaterialized, ...prev.expenses] : prev.expenses,
-        };
-      });
+      } finally {
+        initializingMonthsRef.current.delete(targetMonth);
+      }
 
       setInitializedMonths((prev) => new Set(prev).add(targetMonth));
     },
@@ -332,9 +347,12 @@ export function useBudgetStore() {
         setPredictedAmountCents(null);
         return;
       }
-      const match = [...store.expenses]
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .find((e) => e.description.trim().toLowerCase().includes(trimmed));
+      const expensesByRecency = [...store.expenses].sort((a, b) => b.createdAt - a.createdAt);
+      // Exact match first, then prefix, then substring (fuzzy fallback)
+      const exactMatch = expensesByRecency.find((e) => e.description.trim().toLowerCase() === trimmed);
+      const prefixMatch = expensesByRecency.find((e) => e.description.trim().toLowerCase().startsWith(trimmed));
+      const fuzzyMatch = expensesByRecency.find((e) => e.description.trim().toLowerCase().includes(trimmed));
+      const match = exactMatch ?? prefixMatch ?? fuzzyMatch;
       setPredictedAmountCents(match ? match.amountCents : null);
     },
     [store.expenses]
@@ -356,6 +374,17 @@ export function useBudgetStore() {
     if (amountCents === null || amountCents <= 0) {
       showToast('Please enter a valid positive amount');
       return false;
+    }
+
+    // Category cap validation (soft block with toast warning)
+    // Treat 0 as active cap (0 = no spending allowed), undefined = no cap
+    const capCents = store.categoryLimits[selectedCategory];
+    if (capCents !== undefined && capCents >= 0) {
+      const monthExpenses = store.expenses.filter(e => e.monthYear === currentMonthYear && e.category === selectedCategory);
+      const categorySpent = monthExpenses.reduce((sum, e) => sum + e.amountCents, 0);
+      if (categorySpent + amountCents > capCents) {
+        showToast(`Warning: ${selectedCategory} cap exceeded (${formatCents(categorySpent + amountCents, store.settings.currencySymbol)} > ${formatCents(capCents, store.settings.currencySymbol)})`);
+      }
     }
 
     const txTime = transactionTimeInput ?? Date.now();
@@ -393,19 +422,33 @@ export function useBudgetStore() {
     selectedCategory,
     noteInput,
     isRecurringInput,
+    currentMonthYear,
+    store.categoryLimits,
+    store.expenses,
     store.settings.currencySymbol,
     showToast,
   ]);
 
   const updateExpense = useCallback(
     (updated: Expense) => {
+      // Category cap validation (soft block with toast warning)
+      // Treat 0 as active cap (0 = no spending allowed), undefined = no cap
+      const capCents = store.categoryLimits[updated.category];
+      if (capCents !== undefined && capCents >= 0) {
+        const monthExpenses = store.expenses.filter(e => e.monthYear === updated.monthYear && e.category === updated.category && e.id !== updated.id);
+        const categorySpent = monthExpenses.reduce((sum, e) => sum + e.amountCents, 0);
+        if (categorySpent + updated.amountCents > capCents) {
+          showToast(`Warning: ${updated.category} cap exceeded (${formatCents(categorySpent + updated.amountCents, store.settings.currencySymbol)} > ${formatCents(capCents, store.settings.currencySymbol)})`);
+        }
+      }
+
       setStore((prev) => ({
         ...prev,
         expenses: prev.expenses.map((e) => (e.id === updated.id ? updated : e)),
       }));
       showToast('Expense updated');
     },
-    [showToast]
+    [store.categoryLimits, store.expenses, store.settings.currencySymbol, showToast]
   );
 
   const deleteExpense = useCallback(
@@ -436,6 +479,17 @@ export function useBudgetStore() {
   // Quick Add Preset
   const quickAddPreset = useCallback(
     (preset: CommonPreset) => {
+      // Category cap validation (soft block with toast warning)
+      // Treat 0 as active cap (0 = no spending allowed), undefined = no cap
+      const capCents = store.categoryLimits[preset.category];
+      if (capCents !== undefined && capCents >= 0) {
+        const monthExpenses = store.expenses.filter(e => e.monthYear === currentMonthYear && e.category === preset.category);
+        const categorySpent = monthExpenses.reduce((sum, e) => sum + e.amountCents, 0);
+        if (categorySpent + preset.defaultAmountCents > capCents) {
+          showToast(`Warning: ${preset.category} cap exceeded (${formatCents(categorySpent + preset.defaultAmountCents, store.settings.currencySymbol)} > ${formatCents(capCents, store.settings.currencySymbol)})`);
+        }
+      }
+
       const newExpense: Expense = {
         id: generateId('exp'),
         monthYear: currentMonthYear,
@@ -455,7 +509,7 @@ export function useBudgetStore() {
         `Quick added ${preset.name} (${formatCents(preset.defaultAmountCents, store.settings.currencySymbol)})`
       );
     },
-    [currentMonthYear, store.settings.currencySymbol, showToast]
+    [currentMonthYear, store.categoryLimits, store.expenses, store.settings.currencySymbol, showToast]
   );
 
   const addCustomPreset = useCallback(
@@ -491,13 +545,33 @@ export function useBudgetStore() {
     (newIncomeCents: number) => {
       setStore((prev) => {
         const exists = prev.budgets.some((b) => b.monthYear === currentMonthYear);
+        let rolloverCents = 0;
+
+        if (exists) {
+          const currentBudget = prev.budgets.find((b) => b.monthYear === currentMonthYear);
+          // Preserve existing rolloverCents when user updates income
+          rolloverCents = currentBudget?.rolloverCents ?? 0;
+        } else if (prev.settings.rolloverEnabled) {
+          // New month budget - compute rollover from previous month
+          const prevMonth = shiftMonthYear(currentMonthYear, -1);
+          const prevBudget = prev.budgets.find((b) => b.monthYear === prevMonth);
+          if (prevBudget) {
+            const prevSpent = prev.expenses
+              .filter((e) => e.monthYear === prevMonth)
+              .reduce((acc, e) => acc + e.amountCents, 0);
+            rolloverCents = prevBudget.monthlyIncomeCents - prevSpent;
+          }
+        }
+
         const budgets = exists
           ? prev.budgets.map((b) =>
-              b.monthYear === currentMonthYear ? { ...b, monthlyIncomeCents: newIncomeCents } : b
+              b.monthYear === currentMonthYear
+                ? { ...b, monthlyIncomeCents: newIncomeCents, rolloverCents }
+                : b
             )
           : [
               ...prev.budgets,
-              { monthYear: currentMonthYear, monthlyIncomeCents: newIncomeCents, createdAt: Date.now() },
+              { monthYear: currentMonthYear, monthlyIncomeCents: newIncomeCents, rolloverCents, createdAt: Date.now() },
             ];
         return { ...prev, budgets };
       });
@@ -703,17 +777,18 @@ export function useBudgetStore() {
     return JSON.stringify(
       {
         ...store,
+        initializedMonths: Array.from(initializedMonths),
         exportedAt: new Date().toISOString(),
       },
       null,
       2
     );
-  }, [store]);
+  }, [store, initializedMonths]);
 
   const restoreBackupJson = useCallback(
     (jsonText: string): { ok: true; count: number } | { ok: false; error: string } => {
       try {
-        const parsed = JSON.parse(jsonText) as Partial<BudgetStoreState>;
+        const parsed = JSON.parse(jsonText) as Partial<BudgetStoreState> & { initializedMonths?: string[] };
         if (
           !parsed ||
           typeof parsed !== 'object' ||
@@ -740,6 +815,9 @@ export function useBudgetStore() {
         };
 
         setStore(restored);
+        if (Array.isArray(parsed.initializedMonths)) {
+          setInitializedMonths(new Set(parsed.initializedMonths));
+        }
         const totalItems =
           restored.budgets.length +
           restored.expenses.length +
@@ -754,11 +832,23 @@ export function useBudgetStore() {
     [showToast]
   );
 
+  const importExpenses = useCallback(
+    (expenses: Expense[]) => {
+      setStore((prev) => ({
+        ...prev,
+        expenses: [...expenses, ...prev.expenses],
+      }));
+      showToast(`Imported ${expenses.length} expenses`);
+    },
+    [showToast]
+  );
+
   return {
     store,
     activeTab,
     setActiveTab,
     currentMonthYear,
+    setCurrentMonthYear,
     prevMonth,
     nextMonth,
     isAppLocked,
@@ -831,10 +921,14 @@ export function useBudgetStore() {
     setAppLock,
     exportBackupJson,
     restoreBackupJson,
+    importExpenses,
 
     // Toast
     snackbar,
     showToast,
     dismissSnackbar,
+
+    // Initialized months
+    initializedMonths,
   };
 }
